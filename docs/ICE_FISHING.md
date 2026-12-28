@@ -114,5 +114,6 @@ Ice trips cover bluegill, crappie, yellow perch, walleye and northern pike, and 
 ## Checks on the estimate
 
 - Core tests: 83, of which three need the network and run on request. The two that load real temperatures and plan a real trip passed on December 28, 2026.
-- The app builds for the iPhone simulator. The simulator itself would not start that day, so the screens were drawn by a throwaway Mac build of the same views, at iPhone and iPad sizes, in English and Chinese.
-- Not yet checked: the UI tests for the estimate (`testThinIceIsANoOnACalmDay`, `testChineseThinIceAndLakePage`), large text sizes on the new card, and any run on a real iPhone or iPad.
+- UI tests on the iPhone Air simulator: `testThinIceIsANoOnACalmDay`, `testChineseThinIceAndLakePage` and `testAeratedLakeWarnsOnItsPage` passed. The other UI tests last passed before the estimate was added and were not run again.
+- The screens were looked at as pictures drawn by a throwaway Mac build of the same views, at iPhone and iPad sizes, in English and Chinese.
+- Not checked: large text sizes on the new card, the iPad simulator, and any run on a real iPhone or iPad.
