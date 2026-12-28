@@ -17,9 +17,9 @@ The normal iPhone app uses live inputs. Demonstration windows are available only
 The pilot uses the official [NOAA/National Weather Service API](https://www.weather.gov/documentation/services-web-api), which provides US hourly forecasts without an API key. `ForecastProviding` isolates the provider so WeatherKit can be added after Apple service provisioning; this version does not silently request WeatherKit credentials.
 
 1. Resolve `/points/{latitude},{longitude}` to an NWS hourly grid URL.
-2. Fetch hourly temperature, sustained wind, precipitation probability, summary and NWS day/night flags. Wind ranges use the maximum. Celsius is converted before scoring. Unknown temperature, precipitation, wind, invalid units and incomplete hourly intervals are excluded, rather than treated as zero.
+2. Fetch hourly temperature, sustained wind, precipitation probability and summary. The NWS day/night flag is ignored: it is a fixed 6 AM–6 PM switch, not sunrise and sunset. Wind ranges use the maximum. Celsius is converted before scoring. Unknown temperature, precipitation, wind, invalid units and incomplete hourly intervals are excluded, rather than treated as zero.
 3. Reuse a grid mapping for 24 hours and a forecast for 30 minutes. On a request failure, a cached forecast can be used only if fetched within **3 hours**, issued within **6 hours**, and containing future hours. Future-dated invalid cache records are rejected. Cached results are labeled; issuance and fetch timestamps and the NWS source link appear in the result.
-4. Evaluate available hours in the next five Minnesota calendar days, including today. The arrival time is the current time plus the returned driving time and 15 minutes of preparation. Windows must be contiguous and fit the selected 1–4-hour duration, entirely in daylight and before the five-day boundary. Missing hours never bridge a gap. The result shows the forecast's available end time; an incomplete forecast does not become a complete five-day claim.
+4. Evaluate available hours in the next five Minnesota calendar days, including today. The arrival time is the current time plus the returned driving time and 15 minutes of preparation. Windows must be contiguous and fit the selected 1–4-hour duration, entirely between that day's calculated sunrise and sunset at the access point, and before the five-day boundary. Missing hours never bridge a gap. The result shows the forecast's available end time; an incomplete forecast does not become a complete five-day claim.
 
 NWS availability and issuance latency can vary. This version does not consume water temperature, water level, wave height, severe-weather alert feeds, live closure reports, ice measurements or predicted fish activity. Those omissions limit the advice. Recheck conditions before traveling.
 
@@ -37,7 +37,7 @@ score = clamp(100
     - 1.5 × max(0, average air temperature (°F) - 80), 0, 100)
 ```
 
-Rank by score, then earlier start, then shorter drive. The backup uses another water or calendar day. **YES** means the best window is today; **NOT TODAY** gives the best later window. **NO WINDOW YET** explains when no evaluated window fits. Errors retrieving all routes or all reachable forecasts are shown separately with retry. Air temperature is not used to infer ice absence, thickness or safe access.
+Rank by score, then earlier start, then shorter drive. **YES** means today still has at least one suitable window, and the result shows today's best one; a higher-scoring later day never turns today into a no. The backup uses another water or calendar day and is labeled **An even better day** when it scores higher. **NOT TODAY** means nothing left today is suitable, and gives the best later window. **NO WINDOW YET** explains when no evaluated window fits. Errors retrieving all routes or all reachable forecasts are shown separately with retry. Air temperature is not used to infer ice absence, thickness or safe access.
 
 ## Species evidence
 
@@ -64,7 +64,7 @@ Guidance sources:
 
 ## Validation and test fixtures
 
-Core tests cover catalog/species joins, supported-species matching, explicit scope, driving limits, source failures, arrival time, five-day boundary, daylight, weather exclusions, continuity, gear migration/classification, origin persistence, cancellation, wind/unit parsing and cache freshness. `FISH_OR_NOT_NETWORK_TEST=1 swift test` also fetches a real NWS forecast and verifies cache reuse.
+Core tests cover catalog/species joins, supported-species matching, explicit scope, driving limits, source failures, arrival time, five-day boundary, sunrise/sunset daylight, today-first verdicts, overdue access records, weather exclusions, continuity, gear migration/classification, origin persistence, cancellation, wind/unit parsing and cache freshness. `FISH_OR_NOT_NETWORK_TEST=1 swift test` also fetches a real NWS forecast and verifies cache reuse.
 
 DEBUG UI tests set an isolated `FISH_OR_NOT_TEST_PROFILE` and an explicit `FISH_OR_NOT_TEST_SCENARIO`. `demo`/`today` retain legacy animation regression fixtures. `live-success`, `live-weather-error`, `live-no-window` use deterministic protocol implementations over the real catalog. `live-no-origin` exercises manual MapKit search and persistence. `live-network` uses production MapKit and NWS services from a public Minneapolis starting point. Normal launches and Release builds use live services; they never seed an origin or show fixture recommendations.
 

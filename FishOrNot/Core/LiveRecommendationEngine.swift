@@ -78,8 +78,11 @@ struct LiveRecommendationEngine: Sendable {
                 && $0.accessPoint.permitsNavigation(for: preferences.access, at: finishedAt)
         }
         let ranked = currentCandidates.sorted { $0.score == $1.score ? ($0.start == $1.start ? $0.route.seconds < $1.route.seconds : $0.start < $1.start) : $0.score > $1.score }
-        let best = ranked.first
-        let backup = ranked.dropFirst().first { $0.water.id != best?.water.id || !MinnesotaTime.calendar.isDate($0.start, inSameDayAs: best!.start) }
+        // The question is about today, so today's best suitable window wins even when a later day scores higher.
+        let best = ranked.first { MinnesotaTime.calendar.isDate($0.start, inSameDayAs: finishedAt) } ?? ranked.first
+        let backup = best.flatMap { best in
+            ranked.first { $0.water.id != best.water.id || !MinnesotaTime.calendar.isDate($0.start, inSameDayAs: best.start) }
+        }
         let note: String
         if selected.isEmpty { note = L10n.text("No source-checked waters match this access type and recorded target species.") }
         else if reachable == 0 { note = L10n.text("No evaluated water is within your driving limit. Try a longer drive or a different starting point.") }
@@ -151,7 +154,8 @@ struct LiveRecommendationEngine: Sendable {
             let window = hours[i...].prefix { $0.start < end }
             guard (window.last?.end ?? .distantPast) >= end, !window.isEmpty,
                   zip(window, window.dropFirst()).allSatisfy({ abs($0.0.end.timeIntervalSince($0.1.start)) < 1 }),
-                  window.allSatisfy({ $0.daylight && !$0.excludedWeather && $0.fahrenheit >= 35 && $0.windMPH <= maxWind && $0.rainPercent <= 80 }) else { continue }
+                  Daylight.covers(first.start, end, at: .init(latitude: access.latitude, longitude: access.longitude)),
+                  window.allSatisfy({ !$0.excludedWeather && $0.fahrenheit >= 35 && $0.windMPH <= maxWind && $0.rainPercent <= 80 }) else { continue }
             let temp = window.map(\.fahrenheit).reduce(0, +) / Double(window.count)
             let wind = window.map(\.windMPH).max()!
             let rain = window.map(\.rainPercent).max()!

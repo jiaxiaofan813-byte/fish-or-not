@@ -1968,19 +1968,19 @@
         }
       }
     },
-    "Access review is overdue. Navigation is paused until the record is checked again.": {
+    "Access last checked %@. Confirm it is still open before you drive.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Access review is overdue. Navigation is paused until the record is checked again."
+            "value": "Access last checked %@. Confirm it is still open before you drive."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "入口资料已超过复核期限，重新核对前暂不提供导航。"
+            "value": "入口信息上次核对于 %@，出发前请先确认是否仍然开放。"
           }
         }
       }
@@ -3902,6 +3902,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "最佳时段"
+          }
+        }
+      }
+    },
+    "Best window today": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best window today"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天的最佳时段"
+          }
+        }
+      }
+    },
+    "An even better day": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An even better day"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还有更合适的日子"
           }
         }
       }

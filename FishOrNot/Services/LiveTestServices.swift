@@ -19,8 +19,7 @@ struct TestWeather: ForecastProviding {
         let start = calendar.startOfDay(for: .now)
         let hours = (0..<168).map { offset in
             let date = start.addingTimeInterval(Double(offset) * 3600)
-            let hour = calendar.component(.hour, from: date)
-            return ForecastHour(start: date, end: date.addingTimeInterval(3600), fahrenheit: noWindow ? 20 : 60, windMPH: 4, rainPercent: 5, daylight: (7..<18).contains(hour), summary: "Sunny")
+            return ForecastHour(start: date, end: date.addingTimeInterval(3600), fahrenheit: noWindow ? 20 : 60, windMPH: 4, rainPercent: 5, summary: "Sunny")
         }
         return .init(hours: hours, updatedAt: .now, fetchedAt: .now, sourceURL: URL(string: "https://api.weather.gov/gridpoints/MPX/107,70/forecast/hourly")!, cached: true)
     }

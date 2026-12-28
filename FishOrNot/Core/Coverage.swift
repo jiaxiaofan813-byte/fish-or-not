@@ -23,10 +23,14 @@ struct AccessVerification: Codable, Equatable {
     let publicAccessConfirmed: Bool
     let supportedAccess: Set<Access>
     let regionID: String
+
+    /// Past this date the app asks people to recheck the official record. It never blocks a plan or navigation:
+    /// an app nobody has updated yet must keep working.
+    func reviewOverdue(at date: Date = .now) -> Bool { date >= reviewBy }
 }
 
 extension AccessPoint {
-    /// Curated records need explicit public access, compatible use, source, and review dates.
+    /// Curated records need explicit public access, compatible use, source, and check date.
     /// A valid coordinate alone must never unlock a navigation action.
     func permitsNavigation(for access: Access, at date: Date) -> Bool {
         guard !isDemo, let verification,
@@ -35,7 +39,7 @@ extension AccessPoint {
               verification.supportedAccess.contains(access),
               verification.sourceURL.scheme == "https",
               verification.sourceURL.host?.isEmpty == false,
-              verification.checkedAt <= date, date < verification.reviewBy,
+              verification.checkedAt <= date,
               latitude.isFinite, longitude.isFinite,
               (-90...90).contains(latitude), (-180...180).contains(longitude),
               !(latitude == 0 && longitude == 0) else { return false }

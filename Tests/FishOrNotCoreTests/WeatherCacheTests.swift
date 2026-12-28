@@ -13,7 +13,7 @@ final class WeatherCacheTests: XCTestCase {
         let now = Date(), directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let url = "https://api.weather.gov/gridpoints/MPX/107,70/forecast/hourly"
-        let snapshot = ForecastSnapshot(hours: [.init(start: now.addingTimeInterval(3600), end: now.addingTimeInterval(7200), fahrenheit: 60, windMPH: 4, rainPercent: 5, daylight: true, summary: "Sunny")], updatedAt: now.addingTimeInterval(-issuedAge), fetchedAt: now.addingTimeInterval(-age), sourceURL: URL(string: url)!)
+        let snapshot = ForecastSnapshot(hours: [.init(start: now.addingTimeInterval(3600), end: now.addingTimeInterval(7200), fahrenheit: 60, windMPH: 4, rainPercent: 5, summary: "Sunny")], updatedAt: now.addingTimeInterval(-issuedAge), fetchedAt: now.addingTimeInterval(-age), sourceURL: URL(string: url)!)
         let encoded = try JSONSerialization.jsonObject(with: JSONEncoder().encode(snapshot))
         let json: [String: Any] = ["grids": ["44.9282,-93.3062": ["url":url, "fetchedAt":now.timeIntervalSinceReferenceDate]], "forecasts":[url:encoded]]
         try JSONSerialization.data(withJSONObject: json).write(to: directory.appendingPathComponent("nws-forecast-v1.json"))

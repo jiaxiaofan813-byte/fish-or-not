@@ -89,7 +89,6 @@ actor NWSWeatherService: ForecastProviding {
                     let temperatureUnit: String?
                     let windSpeed: String?
                     let probabilityOfPrecipitation: Probability?
-                    let isDaytime: Bool
                     let shortForecast: String
                 }
                 let updateTime: String?
@@ -109,7 +108,7 @@ actor NWSWeatherService: ForecastProviding {
             let f = unit == "C" ? temperature * 9 / 5 + 32 : temperature
             guard (-80...140).contains(f) else { return nil }
             return .init(start: start, end: end, fahrenheit: f, windMPH: wind,
-                         rainPercent: rain, daylight: period.isDaytime, summary: period.shortForecast)
+                         rainPercent: rain, summary: period.shortForecast)
         }.sorted { $0.start < $1.start }
         guard !hours.isEmpty else { throw PlanningIssue.forecasts }
         return .init(hours: hours, updatedAt: updated, fetchedAt: fetchedAt, sourceURL: source)

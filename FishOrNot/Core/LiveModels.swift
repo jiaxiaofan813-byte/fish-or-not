@@ -70,7 +70,6 @@ struct ForecastHour: Codable, Equatable {
     let fahrenheit: Double
     let windMPH: Double
     let rainPercent: Double
-    let daylight: Bool
     let summary: String
     var excludedWeather: Bool {
         ["thunder", "snow", "sleet", "freezing", "ice"].contains { summary.lowercased().contains($0) }
@@ -141,6 +140,7 @@ struct LiveAssessment: Equatable {
     let accessMode: Access
     let createdAt: Date
     let note: String
+    /// True when today itself has a suitable window. A better later day must not turn today into a no.
     var goToday: Bool {
         guard let best else { return false }
         return MinnesotaTime.calendar.isDate(best.start, inSameDayAs: createdAt) && best.score >= 65

@@ -1,6 +1,17 @@
 import SwiftUI
 import MapKit
 
+/// Shown once a bundled access record is past its review date. It informs; it never blocks navigation.
+struct AccessRecheckNotice: View {
+    let checkedAt: Date
+    var body: some View {
+        Label(L10n.text("Access last checked %@. Confirm it is still open before you drive.",
+                        checkedAt.formatted(date: .abbreviated, time: .omitted)), systemImage: "exclamationmark.circle")
+            .font(.subheadline)
+            .accessibilityIdentifier("accessRecheckNotice")
+    }
+}
+
 struct WaterDetailView: View {
     let water: WaterRecord
     var store: AppStore?
@@ -120,13 +131,13 @@ struct WaterDetailView: View {
             Text(point.name).font(.headline)
             if let note = point.note { Text(L10n.text(note)).font(.subheadline).foregroundStyle(Palette.muted) }
             if let verification = point.verification {
-                Text(L10n.text("Source checked: %@", verification.checkedAt.formatted(date: .abbreviated, time: .omitted)))
-                    .font(.caption).foregroundStyle(Palette.muted)
+                if verification.reviewOverdue() {
+                    AccessRecheckNotice(checkedAt: verification.checkedAt)
+                } else {
+                    Text(L10n.text("Source checked: %@", verification.checkedAt.formatted(date: .abbreviated, time: .omitted)))
+                        .font(.caption).foregroundStyle(Palette.muted)
+                }
                 Link("View official access record", destination: verification.sourceURL)
-            }
-            if destination == nil {
-                Text("Access review is overdue. Navigation is paused until the record is checked again.")
-                    .font(.subheadline).foregroundStyle(Palette.muted)
             }
             Button {
                 guard let current = water.destination(accessID: point.id, for: access) else { return }

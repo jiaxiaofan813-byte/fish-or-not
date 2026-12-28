@@ -26,13 +26,13 @@ final class WaterCatalogTests: XCTestCase {
         }
     }
 
-    func testRoutesRejectUnknownPointsWrongModesAndExpiredReviews() throws {
+    func testRoutesRejectUnknownPointsAndWrongModesButSurviveOverdueReviews() throws {
         let water = try XCTUnwrap(WaterCatalog.bundled().waters.first { $0.lakeNumber == "27001600" })
         let shore = try XCTUnwrap(water.accessPoints.first { $0.type == .pier })
         let review = try XCTUnwrap(shore.verification)
         XCTAssertNil(water.destination(accessID: "unknown", for: .shore, at: review.checkedAt))
         XCTAssertNil(water.destination(accessID: shore.id, for: .boat, at: review.checkedAt))
-        XCTAssertNil(water.destination(accessID: shore.id, for: .shore, at: review.reviewBy))
+        XCTAssertNotNil(water.destination(accessID: shore.id, for: .shore, at: review.reviewBy.addingTimeInterval(5 * 365 * 86_400)))
         XCTAssertNil(water.destination(accessID: shore.id, for: .shore, at: review.checkedAt.addingTimeInterval(-1)))
     }
 

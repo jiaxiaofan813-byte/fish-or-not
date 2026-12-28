@@ -86,11 +86,11 @@ The original 10 waters and their stable access IDs remain in the catalog. The di
 ## Navigation and review policy
 
 - Shore and boat access remain separate. A trailer-launch listing does not imply permission to fish from its dock. Waters without a sourced launch are omitted from the boat filter.
-- A selected access point is revalidated when navigation is tapped. Invalid, unknown, incompatible, or overdue records cannot produce a route destination.
+- A selected access point is revalidated when navigation is tapped. Invalid, unknown or incompatible records cannot produce a route destination. An overdue record still can, with a notice (see below).
 - Apple Maps receives the access point coordinate and name, using driving directions. Its road routing may end near the site; follow posted parking signs and walk the remaining section. These are not surveyed parking-space coordinates.
 - Source checks are desk checks against official records, not field inspections or live opening/ice reports. The app links to the exact access record and DNR LakeFinder for current conditions.
 - The bundled catalog works offline for browsing and source metadata. Map tiles, source websites, and Apple Maps routing require their respective network services.
-- This initial catalog uses a **90-day editorial review window** from the recorded check timestamp. This is an app maintenance policy, not a DNR guarantee. Expired records remain inspectable but lose navigation until reviewed and updated in a subsequent app version.
+- This initial catalog uses a **90-day editorial review window** from the recorded check timestamp. This is an app maintenance policy, not a DNR guarantee. Past the window, a record keeps working in recommendations and navigation, and the app shows when it was last checked and asks people to confirm access before driving. It must never disable the app: every bundled record shares one check date, so blocking overdue records would stop all recommendations on the same day for anyone without an update.
 - Before renewing a record, re-query its stable GUID, compare its lake ID, coordinates, type and public-use description, inspect available alerts, and check the managing agency's current restrictions. Never renew a date without rechecking its source.
 
 ## Repeatable review tool

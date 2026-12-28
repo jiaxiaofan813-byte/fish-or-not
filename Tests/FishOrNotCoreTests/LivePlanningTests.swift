@@ -133,8 +133,7 @@ final class LivePlanningTests: XCTestCase {
     func snapshot(_ hours: [ForecastHour]? = nil, age: TimeInterval = 0) -> ForecastSnapshot {
         .init(hours: hours ?? (0..<144).map { i in
             let start = now.addingTimeInterval(Double(i) * 3600)
-            return .init(start: start, end: start.addingTimeInterval(3600), fahrenheit: 60, windMPH: 5, rainPercent: 10,
-                         daylight: (7..<18).contains(MinnesotaTime.calendar.component(.hour, from: start)), summary: "Sunny")
+            return .init(start: start, end: start.addingTimeInterval(3600), fahrenheit: 60, windMPH: 5, rainPercent: 10, summary: "Sunny")
         }, updatedAt: now.addingTimeInterval(-age), fetchedAt: now, sourceURL: URL(string: "https://api.weather.gov/test")!)
     }
     private func plan(prefs: Preferences = Preferences(), routes: FixedRoutes? = nil, forecast: FixedForecast? = nil, evidence: [SpeciesEvidence]? = nil) async throws -> LiveAssessment {
@@ -211,14 +210,14 @@ final class LivePlanningTests: XCTestCase {
         let water = try WaterCatalog.bundled().waters[0], evidence = try SpeciesEvidence.bundled()[0]
         let route = RouteEstimate(seconds: 600, distanceMeters: 1000, checkedAt: now)
         let start = now.addingTimeInterval(3600)
-        func hour(_ offset: Double = 0, temp: Double = 60, wind: Double = 5, rain: Double = 10, daylight: Bool = true, summary: String = "Sunny") -> ForecastHour {
-            .init(start: start.addingTimeInterval(offset), end: start.addingTimeInterval(offset + 3600), fahrenheit: temp, windMPH: wind, rainPercent: rain, daylight: daylight, summary: summary)
+        func hour(_ offset: Double = 0, temp: Double = 60, wind: Double = 5, rain: Double = 10, summary: String = "Sunny") -> ForecastHour {
+            .init(start: start.addingTimeInterval(offset), end: start.addingTimeInterval(offset + 3600), fahrenheit: temp, windMPH: wind, rainPercent: rain, summary: summary)
         }
         func windows(_ hours: [ForecastHour], mode: Access = .shore, duration: Int = 1) -> [LiveCandidate] {
             LiveRecommendationEngine.windows(water: water, access: water.accessPoints[0], route: route, forecast: snapshot(hours), species: .bluegill, evidence: evidence, duration: duration, mode: mode, gear: [], now: now)
         }
         XCTAssertEqual(windows([hour()]).count, 1)
-        for unsafe in [hour(temp: 34), hour(wind: 23), hour(rain: 81), hour(daylight: false), hour(summary: "Slight Chance Thunderstorms"), hour(summary: "Light Snow"), hour(summary: "Freezing Rain")] {
+        for unsafe in [hour(temp: 34), hour(wind: 23), hour(rain: 81), hour(10 * 3600), hour(summary: "Slight Chance Thunderstorms"), hour(summary: "Light Snow"), hour(summary: "Freezing Rain")] {
             XCTAssertTrue(windows([unsafe]).isEmpty)
         }
         XCTAssertTrue(windows([hour(wind: 16)], mode: .boat).isEmpty)
@@ -226,6 +225,77 @@ final class LivePlanningTests: XCTestCase {
         XCTAssertEqual(windows([hour(), hour(3600)], duration: 2).count, 1)
         XCTAssertTrue(windows([hour(-3600)]).isEmpty, "Cannot arrive before route + preparation")
         XCTAssertTrue(windows([hour(6 * 86400)]).isEmpty)
+    }
+    /// Same shape as `snapshot`, starting at any date, with a comfort level chosen per forecast hour.
+    private func planned(at date: String, wind: @escaping (Date) -> Double = { _ in 5 }) async throws -> LiveAssessment {
+        let now = try XCTUnwrap(NWSWeatherService.isoDate(date))
+        let first = try XCTUnwrap(MinnesotaTime.calendar.dateInterval(of: .hour, for: now)?.start)
+        let hours = (0..<144).map { i -> ForecastHour in
+            let start = first.addingTimeInterval(Double(i) * 3600)
+            return .init(start: start, end: start.addingTimeInterval(3600), fahrenheit: 60, windMPH: wind(start), rainPercent: 10, summary: "Sunny")
+        }
+        let forecast = ForecastSnapshot(hours: hours, updatedAt: now, fetchedAt: now, sourceURL: URL(string: "https://api.weather.gov/test")!)
+        return try await LiveRecommendationEngine(weather: FixedForecast(snapshot: forecast), routes: FixedRoutes(now: now))
+            .plan(catalog: WaterCatalog.bundled(), evidence: SpeciesEvidence.bundled(), origin: origin, preferences: Preferences(), gear: [], now: now)
+    }
+    func testBundledRecordsKeepWorkingAfterTheirReviewDate() async throws {
+        for date in ["2027-01-28T10:00:00-06:00", "2029-06-15T08:00:00-05:00"] {
+            let result = try await planned(at: date)
+            XCTAssertGreaterThan(result.eligibleCount, 300, date)
+            XCTAssertTrue(result.goToday, date)
+            let best = try XCTUnwrap(result.best), checked = try XCTUnwrap(best.accessPoint.verification)
+            XCTAssertTrue(checked.reviewOverdue(at: result.createdAt), date)
+            XCTAssertNotNil(best.water.destination(accessID: best.accessPoint.id, for: .shore, at: result.createdAt), date)
+        }
+    }
+    func testGoodTodayStaysYesWhenALaterDayScoresHigher() async throws {
+        let now = "2027-05-20T08:00:00-05:00"
+        let today = try XCTUnwrap(NWSWeatherService.isoDate(now))
+        let result = try await planned(at: now) { MinnesotaTime.calendar.isDate($0, inSameDayAs: today) ? 10 : 0 }
+        let best = try XCTUnwrap(result.best), backup = try XCTUnwrap(result.backup)
+        XCTAssertTrue(result.goToday)
+        XCTAssertTrue(MinnesotaTime.calendar.isDate(best.start, inSameDayAs: today))
+        XCTAssertGreaterThan(backup.score, best.score)
+        XCTAssertFalse(MinnesotaTime.calendar.isDate(backup.start, inSameDayAs: today))
+    }
+    func testUnfishableTodayPointsToTheNextGoodDay() async throws {
+        let now = "2027-05-20T08:00:00-05:00"
+        let today = try XCTUnwrap(NWSWeatherService.isoDate(now))
+        let result = try await planned(at: now) { MinnesotaTime.calendar.isDate($0, inSameDayAs: today) ? 30 : 5 }
+        XCTAssertFalse(result.goToday)
+        XCTAssertFalse(MinnesotaTime.calendar.isDate(try XCTUnwrap(result.best).start, inSameDayAs: today))
+    }
+    func testDaylightFollowsTheSunRatherThanAFixedClock() async throws {
+        // After work in June there are hours of light left; in late December the same clock time is dusk.
+        let june = try await planned(at: "2027-06-21T17:00:00-05:00")
+        XCTAssertTrue(june.goToday)
+        XCTAssertGreaterThanOrEqual(MinnesotaTime.calendar.component(.hour, from: try XCTUnwrap(june.best).end), 20)
+        let december = try await planned(at: "2026-12-28T15:00:00-06:00")
+        XCTAssertFalse(december.goToday)
+        XCTAssertGreaterThanOrEqual(MinnesotaTime.calendar.component(.hour, from: try XCTUnwrap(december.best).start), 8)
+    }
+    func testSunTimesMatchPublishedValues() throws {
+        // Sunrise and sunset as published by api.weather.gov for these points.
+        for (latitude, longitude, rise, set) in [
+            (44.9778, -93.265, "2026-12-27T07:50:23-06:00", "2026-12-27T16:38:04-06:00"),
+            (48.6, -93.4, "2026-12-28T08:05:31-06:00", "2026-12-28T16:24:59-06:00")
+        ] {
+            let sunrise = try XCTUnwrap(NWSWeatherService.isoDate(rise)), sunset = try XCTUnwrap(NWSWeatherService.isoDate(set))
+            let sun = try XCTUnwrap(Daylight.interval(on: sunrise, at: .init(latitude: latitude, longitude: longitude)))
+            XCTAssertEqual(sun.start.timeIntervalSince(sunrise), 0, accuracy: 120)
+            XCTAssertEqual(sun.end.timeIntervalSince(sunset), 0, accuracy: 120)
+        }
+        // Every day of a year, including both clock changes, stays inside that calendar day.
+        let calendar = MinnesotaTime.calendar, start = try XCTUnwrap(NWSWeatherService.isoDate("2027-01-01T00:30:00-06:00"))
+        for offset in 0..<365 {
+            let day = try XCTUnwrap(calendar.date(byAdding: .day, value: offset, to: start))
+            for hour in [0, 23] {
+                let moment = calendar.startOfDay(for: day).addingTimeInterval(Double(hour) * 3600)
+                let sun = try XCTUnwrap(Daylight.interval(on: moment, at: origin.coordinate))
+                XCTAssertTrue(calendar.isDate(sun.start, inSameDayAs: moment) && calendar.isDate(sun.end, inSameDayAs: moment), "\(moment)")
+                XCTAssertTrue((8.5...15.8).contains(sun.duration / 3600), "\(moment)")
+            }
+        }
     }
     func testGearRequiresExplicitClassificationAndLegacyDecodePreservesNames() throws {
         let legacy = try JSONDecoder().decode(GearItem.self, from: Data(#"{"name":"Bass rod","packed":true}"#.utf8))

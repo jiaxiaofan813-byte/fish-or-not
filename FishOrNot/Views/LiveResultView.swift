@@ -32,7 +32,7 @@ struct LiveResultView: View {
                     speciesAndGear(best)
                     speciesOptions(best)
                     if let backup = assessment.backup {
-                        SectionCard(title: "Backup option") {
+                        SectionCard(title: backup.score > best.score ? "An even better day" : "Backup option") {
                             Text(backup.water.name).font(.headline)
                             Text(MinnesotaTime.window(backup.start, backup.end))
                             Text(L10n.text("%d/100 · %@ · %d min drive", backup.score, backup.species.displayName, backup.route.minutes))
@@ -76,7 +76,7 @@ struct LiveResultView: View {
     }
 
     private func bestWindow(_ best: LiveCandidate) -> some View {
-        SectionCard(title: "Best window") {
+        SectionCard(title: assessment.goToday ? "Best window today" : "Best window") {
             ViewThatFits(in: .horizontal) {
             HStack(alignment: .firstTextBaseline) {
                 Text(best.water.name).font(.title.bold()).fixedSize(horizontal: true, vertical: false)
@@ -141,6 +141,9 @@ struct LiveResultView: View {
             Text(L10n.text("%d min drive from %@", best.route.minutes, assessment.origin.name))
             Text(L10n.text("Apple Maps estimate checked %@. Traffic and seasonal access can change before your trip.", MinnesotaTime.timestamp(best.route.checkedAt)))
                 .font(.caption).foregroundStyle(Palette.muted)
+            if let verification = best.accessPoint.verification, verification.reviewOverdue() {
+                AccessRecheckNotice(checkedAt: verification.checkedAt)
+            }
             Button {
                 guard let destination = best.water.destination(accessID: best.accessPoint.id, for: mode) else { launchFailed = true; return }
                 launchFailed = !WaterNavigation.open(destination, origin: assessment.origin)

@@ -12,7 +12,7 @@ An iPhone and iPad app that helps you decide **whether to fish, when to go, wher
 
 [Project overview](https://jiaxiaofan.net/projects/fish-or-not/) · [Xiaofan Jia · More projects](https://jiaxiaofan.net/)
 
-**Public source snapshot:** This repository contains the iOS 17+ source and development history. The checked-in Xcode project declares version **0.2.0 (build 1)**; this does not establish that it matches the current App Store binary. The instructions and feature notes below describe this public source snapshot, not a release certification.
+**Public source snapshot:** This repository contains the iOS 17+ source and development history. The checked-in Xcode project declares version **0.2.1 (build 1)**; this does not establish that it matches the current App Store binary. The instructions and feature notes below describe this public source snapshot, not a release certification.
 
 The snapshot uses live Apple Maps driving estimates, NOAA/NWS hourly forecasts, a transparent local recommendation engine, and statewide Minnesota DNR records. See [Statewide Minnesota directory](#statewide-minnesota-directory) for coverage and comparison limits. Scores describe trip-weather comfort, not catch probability.
 
@@ -109,7 +109,7 @@ These milestones record the project's development history and remaining validati
 
 ## 简短中文说明
 
-**Fish or Not（钓鱼还是摸鱼）** 是 iPhone 和 iPad 钓鱼出行助手，已在 [App Store](https://apps.apple.com/us/app/fish-or-not/id6828826150) 上架，回答去不去、什么时候去、去哪、钓什么、带什么。本公开仓库的 Xcode 项目标记为 **0.2.0（构建 1）**，尚未核实与当前商店安装包完全一致。以下运行说明与功能记录针对公开源码：真实定位／手动出发点、Apple 地图车程、NOAA/NWS 天气，以及 Minnesota 全州 LakeFinder 数据快照。点按前可选全部水域、英里半径、County 或收藏，默认比较最近的 12 个符合条件的水域，开启扩大比较后最多 60 个。装备支持分类与鱼种匹配，结果支持导航及分享。
+**Fish or Not（钓鱼还是摸鱼）** 是 iPhone 和 iPad 钓鱼出行助手，已在 [App Store](https://apps.apple.com/us/app/fish-or-not/id6828826150) 上架，回答去不去、什么时候去、去哪、钓什么、带什么。本公开仓库的 Xcode 项目标记为 **0.2.1（构建 1）**，尚未核实与当前商店安装包完全一致。以下运行说明与功能记录针对公开源码：真实定位／手动出发点、Apple 地图车程、NOAA/NWS 天气，以及 Minnesota 全州 LakeFinder 数据快照。点按前可选全部水域、英里半径、County 或收藏，默认比较最近的 12 个符合条件的水域，开启扩大比较后最多 60 个。装备支持分类与鱼种匹配，结果支持导航及分享。
 
 用 Xcode 打开 `FishOrNot.xcodeproj` 即可运行，无需天气 API key。评分是透明规则计算的出行天气舒适度，不代表上鱼概率，也不判断冰面或水域安全。鱼种记录属于历史依据；全州快照的覆盖数量与局限见下方说明，缺少记录的水域不会被猜测推荐。具体规则、来源及局限见 [`docs/LIVE_RECOMMENDATIONS.md`](docs/LIVE_RECOMMENDATIONS.md)。
 
