@@ -72,9 +72,8 @@ private struct Cracks: Shape {
     }
 }
 
-/// The one big control: a hole in the ice with something moving underneath.
+/// The one big control: a round hole in the ice with something moving underneath.
 struct IceHoleButton: View {
-    static let flatten: CGFloat = 0.74
     let width: CGFloat
     let phase: HomeTransitionPhase
     let running: Bool
@@ -97,34 +96,34 @@ struct IceHoleButton: View {
     }
 
     private func hole(_ time: Double) -> some View {
-        let height = width * Self.flatten, water = CGSize(width: width * 0.88, height: height * 0.88)
+        let water = width * 0.88
         // One slow pass every 14 seconds, in alternating directions.
         let lap = (time / 14).truncatingRemainder(dividingBy: 2), forward = lap < 1, progress = forward ? lap : lap - 1
         return ZStack {
             Cracks().trim(from: 0, to: phase == .idle ? 0 : 1)
                 .stroke(.white.opacity(0.8), style: .init(lineWidth: 1.4, lineCap: .round, lineJoin: .round))
-                .frame(width: width, height: height)
+                .frame(width: width, height: width)
             ZStack {
                 HoleWater(time: time, ripple: phase == .idle ? 0 : 0.35)
                 SwimmingFish(species: .walleye, width: width * 0.52, time: time * 0.6, power: 0.09)
                     .brightness(-0.12).saturation(0.7).opacity(0.62)
                     .scaleEffect(x: forward ? 1 : -1)
-                    .offset(x: (progress * 2 - 1) * width * 0.86 * (forward ? 1 : -1), y: height * (0.20 + 0.03 * sin(time * 0.8)))
+                    .offset(x: (progress * 2 - 1) * width * 0.86 * (forward ? 1 : -1), y: width * (0.19 + 0.02 * sin(time * 0.8)))
             }
-            .frame(width: water.width, height: water.height)
-            .clipShape(Ellipse())
-            Image("ice-rim").resizable().frame(width: width, height: height)
+            .frame(width: water, height: water)
+            .clipShape(Circle())
+            Image("ice-rim").resizable().frame(width: width, height: width)
             VStack(spacing: 5) {
                 Text("home.action").font(.system(size: width * 0.098, weight: .black, design: .rounded))
                     .minimumScaleFactor(0.6).lineLimit(1)
                     .shadow(color: .black.opacity(0.7), radius: 6)
                 Text("Tap the hole").font(.system(size: max(12, width * 0.04), weight: .semibold)).foregroundStyle(Palette.ice)
             }
-            .foregroundStyle(.white).frame(width: water.width * 0.86).offset(y: -height * 0.10)
+            .foregroundStyle(.white).frame(width: water * 0.86).offset(y: -width * 0.07)
             .opacity(phase == .idle ? 1 : 0)
         }
-        .frame(width: width, height: height)
-        .contentShape(Ellipse())
+        .frame(width: width, height: width)
+        .contentShape(Circle())
     }
 
     private struct HolePress: ButtonStyle {

@@ -110,7 +110,7 @@ struct HomeView: View {
                 .multilineTextAlignment(.center).padding(.top, size.height * 0.035)
                 .shadow(color: Palette.ink.opacity(0.6), radius: 8)
             Spacer(minLength: 20)
-            holeButton(width: min(size.width * 0.80, size.height * 0.46, 460)).layoutPriority(1)
+            holeButton(width: min(size.width * 0.78, size.height * 0.42, 440)).layoutPriority(1)
             Spacer(minLength: 20)
             controls.frame(maxWidth: 560)
         }
@@ -121,7 +121,7 @@ struct HomeView: View {
         HStack(spacing: 24) {
             VStack(spacing: 14) {
                 brand
-                holeButton(width: max(0, min(size.width * 0.42, (size.height - 70) / IceHoleButton.flatten)))
+                holeButton(width: max(0, min(size.width * 0.42, size.height - 70)))
             }.frame(maxWidth: .infinity)
             controls.frame(maxWidth: 400)
         }
@@ -254,14 +254,13 @@ struct HomeView: View {
     }
 
     private func reveal(_ geometry: GeometryProxy) -> some View {
-        let full = CGSize(width: geometry.size.width, height: geometry.size.height), start = CGSize(width: hole.width * 0.84, height: hole.height * 0.84)
         let open = phase.underwater || reduceMotion
-        // Big enough that the ellipse clears every corner from wherever the hole sits.
-        let target = CGSize(width: full.width * 3.4, height: full.height * 3.4)
+        // Big enough that the circle clears every corner, safe areas included, from wherever the hole sits.
+        let opening = open ? hypot(geometry.size.width, geometry.size.height) * 2.4 : hole.width * 0.84
         return ZStack {
             UnderIceView(phase: reduceMotion ? .lineDown : phase, species: catchSpecies, still: reduceMotion)
                 .mask {
-                    Ellipse().frame(width: open ? target.width : start.width, height: open ? target.height : start.height)
+                    Circle().frame(width: opening, height: opening)
                         .position(x: hole.midX, y: hole.midY)
                 }
             VStack(spacing: 14) {
