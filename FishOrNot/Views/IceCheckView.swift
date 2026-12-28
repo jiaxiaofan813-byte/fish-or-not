@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// Turns a tape measurement into what DNR minimums say about it. It never suggests a number of its own.
+/// Turns a tape measurement into what DNR minimums say about it. The estimate shows as a faint band until the first measurement replaces it.
 struct IceCheckView: View {
     let store: AppStore
     let water: WaterRecord?
+    var estimate: IceEstimate? = nil
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var inches: Double?
@@ -77,7 +78,7 @@ struct IceCheckView: View {
     private var section: some View {
         HStack(spacing: 12) {
             GeometryReader { geometry in
-                IceSection(inches: inches ?? 0, kind: kind, color: color, empty: inches == nil, still: reduceMotion)
+                IceSection(inches: inches ?? 0, kind: kind, color: color, empty: inches == nil, estimate: estimate.flatMap { $0.thawing || $0.highInches == 0 ? nil : $0 }, still: reduceMotion)
                     .contentShape(Rectangle())
                     .highPriorityGesture(DragGesture(minimumDistance: 0).onChanged { set((($0.location.y - IceSection.surface) / IceSection.scale(geometry.size.height) * 2).rounded() / 2) })
             }
@@ -123,7 +124,7 @@ struct IceCheckView: View {
 
     private var loads: some View {
         VStack(alignment: .leading, spacing: 12) {
-            LazyVGrid(columns: [.init(.adaptive(minimum: 140), spacing: 10)], spacing: 10) {
+            LazyVGrid(columns: [.init(.flexible(), spacing: 10), .init(.flexible())], spacing: 10) {
                 ForEach(IceGuide.loads.filter { !$0.referenceOnly }) { load in tile(load) }
             }
             DisclosureGroup("Cars and trucks") {
@@ -201,6 +202,16 @@ struct IceCheckView: View {
     }
 }
 
+private struct Hatch: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path { path in
+            for x in stride(from: rect.minX - rect.height, to: rect.maxX, by: 9) {
+                path.move(to: CGPoint(x: x, y: rect.maxY)); path.addLine(to: CGPoint(x: x + rect.height, y: rect.minY))
+            }
+        }
+    }
+}
+
 /// A slice through the lake: snow, ice as thick as the measurement, a tape in the hole, and water below.
 private struct IceSection: View {
     static let surface: CGFloat = 34
@@ -209,6 +220,7 @@ private struct IceSection: View {
     let kind: IceKind
     let color: Color
     let empty: Bool
+    let estimate: IceEstimate?
     let still: Bool
 
     var body: some View {
@@ -226,8 +238,17 @@ private struct IceSection: View {
                 LinearGradient(colors: [Color(red: 0.05, green: 0.14, blue: 0.27), Color(red: 0.20, green: 0.33, blue: 0.47)], startPoint: .top, endPoint: .bottom).frame(height: Self.surface)
                 Canvas { context, size in draw(&context, size, step: step, bottom: bottom, tape: tape) }
                 if empty {
+                    let end = estimate.map { min(Double($0.highInches), IceReading.limit.upperBound) } ?? 0
+                    if let estimate {
+                        // Where the bottom of the ice may be. Hatched, because nobody has seen it.
+                        let y = Self.surface + Double(estimate.lowInches) * step
+                        ZStack { Hatch().stroke(Palette.ice.opacity(0.35), lineWidth: 1.2); Rectangle().strokeBorder(Palette.ice.opacity(0.5), style: .init(lineWidth: 1, dash: [3, 4])) }
+                            .frame(width: size.width - 36, height: max(4, Self.surface + end * step - y)).clipped().offset(x: 36, y: y)
+                        Text(L10n.text("Estimate: %@", estimate.text)).font(.caption.weight(.bold)).foregroundStyle(.white).shadow(color: .black, radius: 3)
+                            .position(x: size.width * 0.72, y: Self.surface + end * step + 13)
+                    }
                     Label("Drag down", systemImage: "arrow.down").font(.subheadline.weight(.bold)).foregroundStyle(Palette.ice)
-                        .position(x: tape, y: Self.surface + step * 9)
+                        .position(x: tape, y: min(size.height - 20, Self.surface + step * max(9, end + 4)))
                 } else {
                     // Thin ice puts the number under the walking line instead of on top of it.
                     let line = Self.surface + (kind == .clear ? IceGuide.walk : IceGuide.walk * 2) * step

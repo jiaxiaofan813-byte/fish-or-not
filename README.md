@@ -20,7 +20,7 @@ The snapshot uses live Apple Maps driving estimates, NOAA/NWS hourly forecasts, 
 
 ## Ice Season
 
-From December through March, the app plans **ice trips**. It weighs wind chill, gusts, visibility, snow and daylight over the next five days, and leaves out lakes with DNR-listed aeration systems and moving water. Its answer is about the weather: **no agency publishes live ice thickness, so the app never estimates one**. Drill, measure, and drag the ice in **Ice check** to see what DNR guidelines allow. A reading below the walking minimum turns the answer into **STAY OFF**. The pack list follows the fish, your shelter and the thickness you measured. Rules and sources: [`docs/ICE_FISHING.md`](docs/ICE_FISHING.md).
+From December through March, the app plans **ice trips**. It weighs wind chill, gusts, visibility, snow and daylight over the next five days, and leaves out lakes with DNR-listed aeration systems and moving water. No agency publishes live ice thickness, so the app shows a **rough range worked out from daily air temperatures since fall**, clearly marked as an estimate. When the middle of that range is under 4 inches the answer is no; the estimate never turns a no into a yes. Drill, measure, and drag the ice in **Ice check** to see what DNR guidelines allow. A reading below the walking minimum turns the answer into **STAY OFF**. The pack list follows the fish, your shelter and the thickness you measured. Rules and sources: [`docs/ICE_FISHING.md`](docs/ICE_FISHING.md).
 
 No ice is ever 100% safe.
 
@@ -117,7 +117,7 @@ These milestones record the project's development history and remaining validati
 
 **Fish or Not（钓鱼还是摸鱼）** 是 iPhone 和 iPad 钓鱼出行助手，已在 [App Store](https://apps.apple.com/us/app/fish-or-not/id6828826150) 上架，回答去不去、什么时候去、去哪、钓什么、带什么。本公开仓库的 Xcode 项目标记为 **0.3.0（构建 1）**，尚未核实与当前商店安装包完全一致。以下运行说明与功能记录针对公开源码：真实定位／手动出发点、Apple 地图车程、NOAA/NWS 天气，以及 Minnesota 全州 LakeFinder 数据快照。点按前可选全部水域、英里半径、County 或收藏，默认比较最近的 12 个符合条件的水域，开启扩大比较后最多 60 个。装备支持分类与鱼种匹配，结果支持导航及分享。
 
-**冰钓季：** 12 月到次年 3 月，App 自动按冰钓来判断，看未来五天的体感温度、阵风、能见度、降雪和天光，并排除 DNR 名单上的增氧湖和流动水域。答案只看天气：没有机构公布实时冰厚，App 也不会估算。自己钻孔量过后，在“量冰厚”里拖动冰层，就能对照 DNR 标准看够不够；不到步行最低标准时，答案会变成“别上冰”。装备清单会跟着鱼种、帐篷和你量的厚度变化。没有百分之百安全的冰。规则和来源见 [`docs/ICE_FISHING.md`](docs/ICE_FISHING.md)。
+**冰钓季：** 12 月到次年 3 月，App 自动按冰钓来判断，看未来五天的体感温度、阵风、能见度、降雪和天光，并排除 DNR 名单上的增氧湖和流动水域。没有机构公布实时冰厚，App 会用入秋以来每天的气温推算一个大概范围，并写明是估计。范围的中间值不到 4 英寸，答案就是不去；估算不会把“不去”变成“去”。自己钻孔量过后，在“量冰厚”里拖动冰层，就能对照 DNR 标准看够不够；不到步行最低标准时，答案会变成“别上冰”。装备清单会跟着鱼种、帐篷和你量的厚度变化。没有百分之百安全的冰。规则和来源见 [`docs/ICE_FISHING.md`](docs/ICE_FISHING.md)。
 
 用 Xcode 打开 `FishOrNot.xcodeproj` 即可运行，无需天气 API key。评分是透明规则计算的出行天气舒适度，不代表上鱼概率，也不判断冰面或水域安全。鱼种记录属于历史依据；全州快照的覆盖数量与局限见下方说明，缺少记录的水域不会被猜测推荐。具体规则、来源及局限见 [`docs/LIVE_RECOMMENDATIONS.md`](docs/LIVE_RECOMMENDATIONS.md)。
 

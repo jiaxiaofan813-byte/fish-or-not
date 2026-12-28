@@ -4,10 +4,12 @@ struct LiveRecommendationEngine: Sendable {
     let weather: any ForecastProviding
     let routes: any RouteProviding
     var iceIn: (any IceInProviding)? = nil
+    var air: (any AirHistoryProviding)? = nil
 
     /// Apply the saved geographic/favorites scope before querying every eligible candidate.
+    /// `measured` holds lakes this person measured today and found thick enough to walk on: a tape beats an estimate.
     func plan(catalog: WaterCatalog, evidence: [SpeciesEvidence], origin: StartingPoint,
-              preferences: Preferences, gear: [GearItem], now: Date = .now,
+              preferences: Preferences, gear: [GearItem], measured: Set<String> = [], now: Date = .now,
               progress: @escaping @Sendable (String) async -> Void = { _ in }) async throws -> LiveAssessment {
         let startedAt = Date()
         func evaluationTime() -> Date { now.addingTimeInterval(Date().timeIntervalSince(startedAt)) }
@@ -50,7 +52,9 @@ struct LiveRecommendationEngine: Sendable {
             references[water.county] = .init(name: water.name, point: .init(latitude: access.latitude, longitude: access.longitude))
         }
         let countyWeather = CountyWeather(provider: weather, references: references, winterDetail: ice)
-        var checked = 0, reachable = 0, forecastCount = 0, successfulRoutes = 0
+        let reportedIceIn = Task { ice ? await iceIn?.reported(winter: IceRecords.winter(of: now)) ?? [:] : [:] }
+        defer { reportedIceIn.cancel() }
+        var checked = 0, reachable = 0, forecastCount = 0, successfulRoutes = 0, thinSkipped = 0
         var candidates: [LiveCandidate] = []
         var nearestBlock: (seconds: Double, block: IceBlock, point: GeoPoint)?
         try await withTaskCancellationHandler {
@@ -62,7 +66,8 @@ struct LiveRecommendationEngine: Sendable {
                     next += 1
                     group.addTask {
                         try Task.checkCancellation()
-                        return try await evaluate(item, origin: origin, preferences: preferences, gear: gear, now: now, startedAt: startedAt, countyWeather: countyWeather)
+                        return try await evaluate(item, origin: origin, preferences: preferences, gear: gear, now: now, startedAt: startedAt, countyWeather: countyWeather,
+                                                  measured: measured, reportedIceIn: reportedIceIn)
                     }
                 }
                 for _ in 0..<min(3, selected.count) { enqueue() }
@@ -72,6 +77,7 @@ struct LiveRecommendationEngine: Sendable {
                     successfulRoutes += result.routes
                     reachable += result.reachable
                     forecastCount += result.forecasts
+                    thinSkipped += result.thin ? 1 : 0
                     candidates += result.candidates
                     if let block = result.block, block.seconds < nearestBlock?.seconds ?? .infinity { nearestBlock = block }
                     await progress(L10n.text("Comparing %d of %d waters…", checked, selected.count))
@@ -92,7 +98,10 @@ struct LiveRecommendationEngine: Sendable {
                 && (-300...10_800).contains(finishedAt.timeIntervalSince($0.forecast.fetchedAt))
                 && $0.accessPoint.permitsNavigation(for: $0.mode, at: finishedAt)
         }
-        let ranked = currentCandidates.sorted { $0.score == $1.score ? ($0.start == $1.start ? $0.route.seconds < $1.route.seconds : $0.start < $1.start) : $0.score > $1.score }
+        // A lake with spots that may be under the walking minimum gives way to one that has probably passed it.
+        // One whose estimate could not load gives way to both.
+        func rank(_ value: LiveCandidate) -> Int { value.score - (value.ice.map { $0.patchy ? 10 : 0 } ?? 20) }
+        let ranked = currentCandidates.sorted { (rank($1), $0.start, $0.route.seconds, $0.water.id) < (rank($0), $1.start, $1.route.seconds, $1.water.id) }
         // The question is about today, so today's best suitable window wins even when a later day scores higher.
         let best = ranked.first { MinnesotaTime.calendar.isDate($0.start, inSameDayAs: finishedAt) } ?? ranked.first
         let backup = best.flatMap { best in
@@ -101,19 +110,21 @@ struct LiveRecommendationEngine: Sendable {
         let note: String
         if selected.isEmpty { note = L10n.text("No source-checked waters match this access type and recorded target species.") }
         else if reachable == 0 { note = L10n.text("No evaluated water is within your driving limit. Try a longer drive or a different starting point.") }
+        else if best == nil && thinSkipped > 0 { note = L10n.text("No lake in range is likely to have enough ice and good weather in the next five days.") }
         else if best == nil && ice { note = L10n.text("No good window for an ice trip in the next five days of forecasts.") }
         else if best == nil { note = L10n.text("No suitable daylight open-water window was found in the available next-five-day forecasts.") }
+        else if ice, best?.ice?.thawing == false { note = L10n.text("Chosen for wind chill, gusts, snow, light and an ice estimate from past temperatures. Nobody has measured this ice for you.") }
         else if ice { note = L10n.text("Chosen for wind chill, gusts, snow and light. The app has not checked the ice.") }
         else { note = L10n.text("Ranked by daylight, wind, rain and air-temperature comfort. This is not a bite or ice-safety forecast.") }
         let goodToday = best.map { MinnesotaTime.calendar.isDate($0.start, inSameDayAs: finishedAt) } ?? false
         let todayBlock = nearestBlock?.block
         let coldPoint = best.map { GeoPoint(latitude: $0.accessPoint.latitude, longitude: $0.accessPoint.longitude) } ?? nearestBlock?.point
         async let cold = ice ? recentCold(near: coldPoint) : nil
-        async let froze = ice ? iceInStatus(lake: best?.water.lakeNumber, records: records, at: finishedAt) : nil
+        let froze = ice ? iceInStatus(lake: best?.water.lakeNumber, records: records, reported: best == nil ? [:] : await reportedIceIn.value, at: finishedAt) : nil
         return .init(best: best, backup: backup, compared: checked, reachable: reachable, routeCount: successfulRoutes, eligibleCount: eligible.count, forecastCount: forecastCount,
                      catalogCount: catalog.waters.count, origin: origin, accessMode: best?.mode ?? preferences.access, createdAt: finishedAt, note: note, weatherAreaCount: await countyWeather.requestCount,
                      season: ice ? .ice : .openWater, todayBlock: ice && !goodToday && reachable > 0 ? todayBlock ?? .tooLate : nil,
-                     recentCold: await cold, iceIn: await froze, hazardousSkipped: hazardousSkipped, shelter: preferences.hasShelter)
+                     recentCold: await cold, iceIn: froze, hazardousSkipped: hazardousSkipped, thinSkipped: thinSkipped, shelter: preferences.hasShelter)
     }
 
     private func recentCold(near point: GeoPoint?) async -> RecentCold? {
@@ -121,10 +132,9 @@ struct LiveRecommendationEngine: Sendable {
         return await weather.recentCold(near: point)
     }
 
-    private func iceInStatus(lake: String?, records: IceRecords?, at date: Date) async -> IceInStatus? {
+    private func iceInStatus(lake: String?, records: IceRecords?, reported: [String: Date], at date: Date) -> IceInStatus? {
         guard let lake, let records else { return nil }
-        let reported = await iceIn?.reported(winter: IceRecords.winter(of: date))[lake]
-        let status = IceInStatus(reported: reported, usual: records.usualIceIn(lake: lake, at: date), years: records.iceIn[lake]?.years ?? 0)
+        let status = IceInStatus(reported: reported[lake], usual: records.usualIceIn(lake: lake, at: date), years: records.iceIn[lake]?.years ?? 0)
         return status.reported == nil && status.usual == nil ? nil : status
     }
 
@@ -138,11 +148,13 @@ struct LiveRecommendationEngine: Sendable {
         var routes = 0
         var reachable = 0
         var forecasts = 0
+        var thin = false
         var candidates: [LiveCandidate] = []
     }
 
     private func evaluate(_ item: (WaterRecord, AccessPoint, SpeciesEvidence), origin: StartingPoint,
-                          preferences: Preferences, gear: [GearItem], now: Date, startedAt: Date, countyWeather: CountyWeather) async throws -> Evaluation {
+                          preferences: Preferences, gear: [GearItem], now: Date, startedAt: Date, countyWeather: CountyWeather,
+                          measured: Set<String>, reportedIceIn: Task<[String: Date], Never>) async throws -> Evaluation {
         let (water, access, fish) = item
         var result = Evaluation()
         func evaluationTime() -> Date { now.addingTimeInterval(Date().timeIntervalSince(startedAt)) }
@@ -171,6 +183,25 @@ struct LiveRecommendationEngine: Sendable {
                                          evidence: fish, duration: preferences.durationHours, shelter: preferences.hasShelter, gear: gear, now: evaluationTime())
             result.candidates = found.candidates
             result.block = found.today.map { (route.seconds, $0, point) }
+            guard let history = await air?.history(near: point, now: now) else { try Task.checkCancellation(); return result }
+            let frozeOver = await reportedIceIn.value[water.lakeNumber], calendar = MinnesotaTime.calendar, today = calendar.startOfDay(for: evaluationTime())
+            var estimates: [Date: IceEstimate] = [:]
+            func estimate(_ date: Date) -> IceEstimate? {
+                let day = calendar.startOfDay(for: date)
+                if estimates[day] == nil { estimates[day] = .make(history: history, forecast: forecast.hours, on: day, small: water.freezesEarly, frozeOver: frozeOver) }
+                return estimates[day]
+            }
+            result.candidates = found.candidates.compactMap { candidate in
+                var candidate = candidate
+                candidate.ice = estimate(candidate.start)
+                let trusted = measured.contains(water.id) && calendar.startOfDay(for: candidate.start) == today
+                return candidate.ice?.tooThin == true && !trusted ? nil : candidate
+            }
+            // Bad weather passes; thin ice is the reason that matters most, so it is the one to report.
+            if let ice = estimate(today), ice.tooThin, !measured.contains(water.id) {
+                result.thin = true
+                result.block = (route.seconds, .thinIce(ice.lowInches, ice.highInches), point)
+            }
             return result
         }
         let species = chooseSpecies(fish.supported.filter { preferences.targetSize == .any || $0.sizeGroup == preferences.targetSize }, preferences: preferences, gear: gear)

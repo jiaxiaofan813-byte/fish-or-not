@@ -256,7 +256,7 @@ The English and Chinese brand names may intentionally differ in tone:
 
 Ice fishing can fit the product because it answers the same core question in winter, but safety claims require special restraint.
 
-> **Status (December 28, 2026):** the product owner asked for the ice season to be built for winter 2026–27. It follows the restraints below: the app never estimates thickness, the weather answer and the ice check stay separate, and a measurement can only make the answer more careful. See [`ICE_FISHING.md`](ICE_FISHING.md).
+> **Status (December 28, 2026):** the product owner asked for the ice season to be built for winter 2026–27. The same day the owner asked for a rough thickness estimate from past weather. It follows the restraints below: the app shows a wide range that is always called an estimate, never a single number; the estimate and a measurement can only make the answer more careful; and nothing says the ice is safe. See [`ICE_FISHING.md`](ICE_FISHING.md).
 
 ### Do not provide a precise predicted ice thickness as a safety fact
 

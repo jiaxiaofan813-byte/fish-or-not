@@ -25,11 +25,12 @@ final class IceUITests: XCTestCase {
         let app = launch("ice-good")
         capture("Ice home")
         XCTAssertEqual(ask(app), "FISH.")
-        XCTAssertEqual(app.staticTexts["iceStatus"].label, "Ice not checked")
+        XCTAssertTrue(app.staticTexts["iceStatus"].label.hasPrefix("Ice estimate: "), app.staticTexts["iceStatus"].label)
         capture("Fish answer")
         reveal(app.buttons["measureIceButton"], in: app); app.buttons["measureIceButton"].tap()
         XCTAssertTrue(app.staticTexts["iceVerdict"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["saveIceReading"].isEnabled)
+        capture("Estimate on the ice check")
         for _ in 0..<6 { app.buttons["iceThicker"].tap() }
         XCTAssertEqual(app.staticTexts["iceVerdict"].label, "STAY OFF.")
         capture("Three inches")
@@ -85,6 +86,32 @@ final class IceUITests: XCTestCase {
         capture("Not today")
         reveal(app.staticTexts["comparisonSummary"], in: app)
         capture("Why and comparison")
+    }
+
+    @MainActor func testThinIceIsANoOnACalmDay() {
+        let app = launch("ice-thin")
+        XCTAssertEqual(ask(app), "NOT TODAY.")
+        XCTAssertTrue(app.staticTexts["verdictReason"].label.contains("too thin"), app.staticTexts["verdictReason"].label)
+        XCTAssertTrue(app.staticTexts["tripLake"].exists)
+        capture("Thin ice answer")
+        reveal(app.staticTexts["iceEstimateSource"], in: app)
+        capture("Thin ice estimate")
+    }
+
+    @MainActor func testChineseThinIceAndLakePage() {
+        let app = launch("ice-thin", chinese: true)
+        XCTAssertEqual(ask(app), "今天先不钓。")
+        capture("Chinese thin ice answer")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.buttons["exploreWatersButton"].tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap(); search.typeText("27003100\n")
+        let lake = app.buttons["water-mn-27003100"]
+        XCTAssertTrue(lake.waitForExistence(timeout: 5)); lake.tap()
+        XCTAssertTrue(app.staticTexts["lakeIceEstimate"].waitForExistence(timeout: 5))
+        reveal(app.staticTexts["lakeIceEstimate"], in: app)
+        capture("Chinese lake estimate")
     }
 
     @MainActor func testAWeekOfGalesHasNoWindow() {

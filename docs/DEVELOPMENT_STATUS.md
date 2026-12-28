@@ -35,7 +35,7 @@ The primary decision button now uses **a real origin, actual driving estimates, 
 - No survey year or current abundance is fabricated. Generic gear advice does not infer exact rod/line/lure specifications from free text.
 - Remaining beta work includes device field tests, recommendation calibration, catalog maintenance/update delivery, app icon/store/privacy preparation and TestFlight distribution. Exact-plan restoration links, contextual knot walkthroughs and later product features remain separate work.
 
-No accounts, social feed, Fish Camera or modeled ice-thickness claims are added. See `LIVE_RECOMMENDATIONS.md` for provider details, policies and sources, and `WATER_SOURCES.md` for the access catalog.
+No accounts, social feed or Fish Camera are added, and this version makes no modeled ice-thickness claims (a rough estimate came with 0.3.0). See `LIVE_RECOMMENDATIONS.md` for provider details, policies and sources, and `WATER_SOURCES.md` for the access catalog.
 
 
 ### Scope and waiting interaction update

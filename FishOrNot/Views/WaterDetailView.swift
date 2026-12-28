@@ -18,6 +18,8 @@ struct WaterDetailView: View {
     @State private var selectedID: String
     @State private var launchFailed = false
     @State private var measuring = false
+    @State private var estimate: IceEstimate?
+    @Environment(\.iceEstimator) private var estimator
 
     init(water: WaterRecord, preferredMode: Access? = nil, store: AppStore? = nil) {
         self.store = store
@@ -100,7 +102,7 @@ struct WaterDetailView: View {
                     Text("Source checked, not a live opening report. Piers, ramps and parking may have seasonal or temporary restrictions.")
                         .font(.subheadline)
                     Link("Check current DNR water information", destination: water.lakeFinderURL)
-                    Text("Fishing regulations, permits and on-site signs still apply. No ice-safety assessment is provided.")
+                    Text("Fishing regulations, permits and on-site signs still apply. An ice estimate is a guess, not an ice-safety assessment.")
                         .font(.caption).foregroundStyle(Palette.muted)
                 }
                 ShareLink(item: shareText) {
@@ -115,7 +117,12 @@ struct WaterDetailView: View {
         .alert("Could not open Apple Maps", isPresented: $launchFailed) {
             Button("OK", role: .cancel) { }
         } message: { Text("Try again or use the source information below.") }
-        .sheet(isPresented: $measuring) { if let store { IceCheckView(store: store, water: water) } }
+        .sheet(isPresented: $measuring) { if let store { IceCheckView(store: store, water: water, estimate: estimate) } }
+        .task {
+            guard store?.preferences.season() == .ice, estimate == nil else { return }
+            let found = await estimator.today(for: water, now: .now)
+            withAnimation(.easeOut(duration: 0.25)) { estimate = found }
+        }
     }
 
     private func iceSection(_ records: IceRecords) -> some View {
@@ -127,6 +134,10 @@ struct WaterDetailView: View {
             } else if records.movingWater.contains(water.lakeNumber) {
                 Label("Moving or very large water. DNR warns that ice over currents is often dangerous. The app never suggests it for ice fishing.", systemImage: "exclamationmark.triangle.fill")
                     .font(.subheadline).foregroundStyle(Palette.danger).accessibilityIdentifier("movingWaterWarning")
+            }
+            if let estimate {
+                Text(estimate.headline()).font(.title3.bold()).accessibilityIdentifier("lakeIceEstimate")
+                IceEstimateSummary(estimate: estimate)
             }
             if let usual = records.usualIceIn(lake: water.lakeNumber, at: .now), let years = records.iceIn[water.lakeNumber]?.years {
                 Label(L10n.text("Usually freezes over around %@ (%d years of records)", usual.formatted(.dateTime.month(.abbreviated).day()), years), systemImage: "calendar").font(.subheadline)

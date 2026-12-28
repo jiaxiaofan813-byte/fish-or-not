@@ -2,6 +2,7 @@ import Foundation
 
 /// Minnesota DNR's list of dates lakes froze over, by year. The request carries only the year.
 actor IceInService: IceInProviding {
+    static let shared = IceInService()
     private struct Cache: Codable { let winter: Int; let fetchedAt: Date; let dates: [String: Date] }
     private var cache: Cache?
     private let cacheURL: URL

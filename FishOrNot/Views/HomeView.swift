@@ -31,7 +31,7 @@ struct HomeView: View {
          clock: @escaping () -> Date = { Date() }) {
         self.store = store
         self.engine = engine
-        self.liveEngine = liveEngine ?? LiveRecommendationEngine(weather: NWSWeatherService(), routes: MapKitRouteService.shared, iceIn: IceInService())
+        self.liveEngine = liveEngine ?? LiveRecommendationEngine(weather: NWSWeatherService(), routes: MapKitRouteService.shared, iceIn: IceInService.shared, air: AirHistoryService.shared)
         self.demo = demo
         self.clock = clock
     }
@@ -353,8 +353,11 @@ struct HomeView: View {
             store.startingPoint = nil
             throw PlanningIssue.location
         }
+        let now = clock()
+        let measured = Set(store.iceReadings.filter { MinnesotaTime.calendar.isDate($0.measuredAt, inSameDayAs: now) }.compactMap(\.waterID))
+            .filter { store.todaysReading(for: $0, at: now).map { $0.verdict != .stayOff } ?? false }
         return (nil, try await liveEngine.plan(catalog: WaterCatalog.bundled(), evidence: SpeciesEvidence.bundled(), origin: origin,
-                                               preferences: store.preferences, gear: store.gear, now: clock()) { value in
+                                               preferences: store.preferences, gear: store.gear, measured: measured, now: now) { value in
             await MainActor.run { if token == requestID && checking { progressText = value } }
         })
     }

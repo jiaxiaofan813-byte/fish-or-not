@@ -2,9 +2,50 @@
 
 From December through March the app plans ice trips. People can switch between **Ice** and **Open water** on the home screen; a choice lasts until the calendar reaches the other half of the year. This is a calendar default, not a claim that ice exists.
 
-## The app never estimates ice thickness
+## Estimate and measurement are two different things
 
-No agency publishes live, per-lake ice thickness, and the Minnesota DNR does not measure it. So the answer page is about the **weather**, says so, and asks the person to measure. A thickness only enters the app when somebody types in what their own tape says.
+No agency publishes live, per-lake ice thickness, and the Minnesota DNR does not measure it. The app shows a rough **estimate** worked out from past air temperatures, always as a range and always called an estimate, and asks the person to measure. A **measurement** only enters the app when somebody types in what their own tape says.
+
+### How the estimate works
+
+Daily highs and lows since October 15 come from NOAA's Regional Climate Centers ([ACIS](https://www.rcc-acis.org/), gridded, one request per tenth of a degree, reused for six hours). Days between the end of that history and the trip come from the NWS forecast. The method is the degree-day equation in USACE's [ERDC/CRREL TN-04-3](https://webarchive.library.unt.edu/eot2008/20090109023326/http://www.crrel.usace.army.mil/techpub/CRREL_Reports/reports/TN04-3.pdf):
+
+```
+FDD    = running sum of (32 - daily mean °F), never below zero
+inches = C × √(FDD - lag)
+```
+
+| | Thin end of the range | Thick end |
+| --- | --- | --- |
+| C (USACE: usually 0.3 to 0.6) | 0.30 | 0.55 |
+| Lag, lakes up to 200 acres and 35 ft deep | 50 | 0 |
+| Lag, larger, deeper or unknown lakes | 150 | 50 |
+| Lag when DNR observers reported a freeze-up date; the sum starts that day | 0 | 0 |
+
+The lags and the 0.55 are this project's own fit, not official values. They were set against the reports below, so the match is a sanity check and not an independent validation:
+
+| Place and date | People found | Estimate, small / other lakes |
+| --- | --- | --- |
+| Ely, Dec 9, 2026 | 2–4 in, shallow lakes only | 1–5 / 0–3 |
+| Ely, Dec 23, 2026 | 2–7 in | 4–8 / 2–7 |
+| Grand Rapids area, Dec 25, 2026 | averages of 4–7 in | 3–8 / 2–7 |
+| Lake of the Woods, Dec 21, 2026 | 4.5–6 in | 3–8 / 1–7 |
+| Henning, Dec 21, 2026 | about 3 in on small lakes, larger ones open | 2–6 / 0–4 |
+| Lake Pepin, Feb 12, 2020 (Corps of Engineers) | single digits to 17 in | – / 8–16 |
+| Lake Pepin, Feb 17, 2026 (Corps of Engineers) | 10–23 in | – / 10–19 |
+
+What it cannot see: snow cover, currents, springs, wind that breaks up new ice, and white ice. Real spots can be thinner than the range.
+
+### What the estimate may do
+
+- **It can say no.** When the middle of the range is under the 4 inch walking minimum, that lake is out for that day, and the reason reads "the ice is probably too thin". Thin ice outranks weather as the stated reason, because the weather will pass sooner.
+- **It can never say yes.** A thick estimate does not lift any weather rule, does not fill in the ice check, and does not clear anyone or anything to go on the ice.
+- A lake whose thin end is still under 4 inches ranks 10 points lower and says some spots may be too thin.
+- **No number during a thaw.** When the last seven days thawed more than they froze, the range is hidden: ice weakens before it thins, and the USACE note gives no method for that phase.
+- Someone's own reading from today, at or above the walking minimum, replaces the estimate for that lake.
+- Aerated and moving waters get no estimate. A dropped request is tried once more, and a history up to three days old or from a place within 40 km still counts. If there is none, the ice card says the estimate could not load and the answer covers weather only.
+
+### What the measurement may do
 
 - **Ice check** compares that measurement with the [DNR ice thickness guidelines](https://www.dnr.state.mn.us/safety/ice/thickness.html): 4 inches of clear ice to walk, 6 inches to stay in one spot for more than two hours, 5–7 for a snowmobile or small ATV, 7–8 for a side-by-side. White ice is about half as strong, so every minimum doubles.
 - Cars and trucks are shown as reference numbers only. The app never clears a vehicle to drive on ice.
@@ -26,7 +67,7 @@ If this file cannot be read, the app suggests no ice trip at all. The result pag
 - **Reported freeze-up this winter**: requested from the DNR ice-in service, at most every 12 hours. The request carries only the year. DNR publishes these dates late, so an empty answer is normal and the app falls back to the usual date.
 - **Recent air temperatures** from the nearest NWS station, over up to three days. Three or more hours above freezing asks for more frequent testing.
 
-None of these is a thickness, and none is presented as one.
+None of these is a thickness, and none is presented as one. A reported freeze-up date only sets the day the estimate starts counting.
 
 ## The weather answer
 
@@ -68,4 +109,10 @@ Ice trips cover bluegill, crappie, yellow perch, walleye and northern pike, and 
 
 ## Tests
 
-`Tests/FishOrNotCoreTests/IceTests.swift` covers the rules above. `FishOrNotUITests/IceUITests.swift` covers the screens, using DEBUG-only scenarios `ice-good`, `ice-cold`, `ice-storm` and `ice-thaw` with a fixed clock. `ice-network` uses live services.
+`Tests/FishOrNotCoreTests/IceTests.swift` covers the rules above and `IceEstimateTests.swift` the estimate, including the measured cases. `FishOrNotUITests/IceUITests.swift` covers the screens, using DEBUG-only scenarios `ice-good`, `ice-cold`, `ice-storm`, `ice-thaw` and `ice-thin` with a fixed clock. `ice-network` uses live services.
+
+## Checks on the estimate
+
+- Core tests: 83, of which three need the network and run on request. The two that load real temperatures and plan a real trip passed on December 28, 2026.
+- The app builds for the iPhone simulator. The simulator itself would not start that day, so the screens were drawn by a throwaway Mac build of the same views, at iPhone and iPad sizes, in English and Chinese.
+- Not yet checked: the UI tests for the estimate (`testThinIceIsANoOnACalmDay`, `testChineseThinIceAndLakePage`), large text sizes on the new card, and any run on a real iPhone or iPad.

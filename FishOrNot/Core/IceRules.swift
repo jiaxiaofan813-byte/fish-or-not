@@ -17,6 +17,8 @@ struct WinterWindow: Equatable {
 /// The main reason today is a no.
 enum IceBlock: Hashable {
     case tooLate, windChill(Int), gusts(Int), visibility, storm, heavySnow, rough
+    /// The ice estimate for today, in whole inches.
+    case thinIce(Int, Int)
 
     var message: String {
         switch self {
@@ -27,10 +29,12 @@ enum IceBlock: Hashable {
         case .storm: return L10n.text("Storms, sleet or freezing rain today.")
         case .heavySnow: return L10n.text("Heavy snow today.")
         case .rough: return L10n.text("Cold and wind together make today a rough one.")
+        case .thinIce(_, 0): return L10n.text("It has not been cold long enough for ice.")
+        case .thinIce(let low, let high): return L10n.text("The ice is probably too thin: %d–%d in by our estimate. You need 4 everywhere you walk.", low, high)
         }
     }
     fileprivate var kind: Int {
-        switch self { case .tooLate: 0; case .windChill: 1; case .gusts: 2; case .visibility: 3; case .storm: 4; case .heavySnow: 5; case .rough: 6 }
+        switch self { case .tooLate: 0; case .windChill: 1; case .gusts: 2; case .visibility: 3; case .storm: 4; case .heavySnow: 5; case .rough: 6; case .thinIce: 7 }
     }
 }
 

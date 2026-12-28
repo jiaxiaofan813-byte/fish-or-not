@@ -7,6 +7,7 @@ struct FishOrNotApp: App {
     private let liveEngine: LiveRecommendationEngine
     private let demo: Bool
     private var clock: () -> Date = { Date() }
+    private var estimator = IceEstimator.live
 
     init() {
         #if DEBUG
@@ -25,23 +26,25 @@ struct FishOrNotApp: App {
             if scenario != "ice-network" { clock = { morning } }
             localStore.startingPoint = .init(name: "Minneapolis", coordinate: .init(latitude: 44.9778, longitude: -93.2650), kind: .manual)
             localStore.preferences.choose(.ice)
-            liveEngine = scenario == "ice-network" ? .init(weather: NWSWeatherService(), routes: MapKitRouteService.shared, iceIn: IceInService())
-                : .init(weather: TestIceWeather(scenario: scenario, now: morning), routes: TestRoutes(delay: scenario == "ice-slow" ? 1.2 : 0, now: morning), iceIn: nil)
+            liveEngine = scenario == "ice-network" ? .init(weather: NWSWeatherService(), routes: MapKitRouteService.shared, iceIn: IceInService.shared, air: AirHistoryService.shared)
+                : .init(weather: TestIceWeather(scenario: scenario, now: morning), routes: TestRoutes(delay: scenario == "ice-slow" ? 1.2 : 0, now: morning), iceIn: nil, air: TestAirHistory(scenario: scenario))
+            if scenario != "ice-network" { estimator = .init(air: TestAirHistory(scenario: scenario), iceIn: nil) }
         } else if scenario.hasPrefix("live-") && scenario != "live-network" && scenario != "live-no-origin" {
             liveEngine = .init(weather: TestWeather(fail: scenario == "live-weather-error", noWindow: scenario == "live-no-window"), routes: TestRoutes(delay: scenario == "live-slow" ? 2 : 0))
-        } else { liveEngine = .init(weather: NWSWeatherService(), routes: MapKitRouteService.shared, iceIn: IceInService()) }
+        } else { liveEngine = .init(weather: NWSWeatherService(), routes: MapKitRouteService.shared, iceIn: IceInService.shared, air: AirHistoryService.shared) }
         engine = DemoRecommendationEngine(windows: todayOnly ? [DemoRecommendationEngine.fixtures[0]] : DemoRecommendationEngine.fixtures)
         _store = State(initialValue: localStore)
         #else
         engine = DemoRecommendationEngine()
         demo = false
-        liveEngine = .init(weather: NWSWeatherService(), routes: MapKitRouteService.shared, iceIn: IceInService())
+        liveEngine = .init(weather: NWSWeatherService(), routes: MapKitRouteService.shared, iceIn: IceInService.shared, air: AirHistoryService.shared)
         _store = State(initialValue: AppStore())
         #endif
     }
     var body: some Scene {
         WindowGroup {
             HomeView(store: store, engine: engine, liveEngine: liveEngine, demo: demo, clock: clock)
+                .environment(\.iceEstimator, estimator)
                 .tint(Palette.ice)
                 .preferredColorScheme(.dark)
         }

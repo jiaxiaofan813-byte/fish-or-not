@@ -51,7 +51,7 @@ enum IceGuide {
     }
 }
 
-/// One measurement a person made with a tape. The app never creates or estimates one.
+/// One measurement a person made with a tape. The app never creates one; its own guess is an `IceEstimate`, which stays separate.
 struct IceReading: Codable, Equatable, Identifiable {
     enum Verdict: Equatable { case stayOff, keepMoving, setUp }
     static let limit: ClosedRange<Double> = 0...24

@@ -1764,23 +1764,6 @@
         }
       }
     },
-    "Fishing regulations, permits and on-site signs still apply. No ice-safety assessment is provided.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fishing regulations, permits and on-site signs still apply. No ice-safety assessment is provided."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请遵守钓鱼规定、许可要求及现场标识。此处不提供冰面安全评估。"
-          }
-        }
-      }
-    },
     "Share water & access": {
       "extractionState": "manual",
       "localizations": {
@@ -6335,23 +6318,6 @@
       },
       "extractionState": "manual"
     },
-    "This answer is about the weather. Nobody publishes live ice thickness, so drill and measure near shore before you go farther.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This answer is about the weather. Nobody publishes live ice thickness, so drill and measure near shore before you go farther."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "这个答案只看天气。没有人公布实时冰厚，所以先在岸边钻孔量一量，再往里走。"
-          }
-        }
-      },
-      "extractionState": "manual"
-    },
     "Come back when the ice is thicker, or try another lake and measure there.": {
       "localizations": {
         "en": {
@@ -8727,6 +8693,414 @@
           "stringUnit": {
             "state": "translated",
             "value": "快速搜索比较最近的 12 个水域，在“自定义搜索”里可以扩大到 60 个。两种都按你选的范围，每个水域取一个核实过的入口，用实际车程计算。想比较别的水域，可以按县、距离或收藏缩小范围；距离是直线英里数。这不是全州排名。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%d–%d in": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d–%d in"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d–%d 英寸"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "The ice is probably too thin: %d–%d in by our estimate. You need 4 everywhere you walk.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The ice is probably too thin: %d–%d in by our estimate. You need 4 everywhere you walk."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冰可能还太薄：估计 %d–%d 英寸。走过的每一处都要有 4 英寸。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "It has not been cold long enough for ice.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It has not been cold long enough for ice."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冷的时间还不够长，应该还没结冰。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "No lake in range is likely to have enough ice and good weather in the next five days.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No lake in range is likely to have enough ice and good weather in the next five days."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接下来五天，范围内的湖都不太可能冰够厚、天气又合适。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Chosen for wind chill, gusts, snow, light and an ice estimate from past temperatures. Nobody has measured this ice for you.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chosen for wind chill, gusts, snow, light and an ice estimate from past temperatures. Nobody has measured this ice for you."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按体感温度、阵风、降雪、光线，还有用过去气温估算的冰厚选出来的。这里的冰没有人替你量过。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Walk %d": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walk %d"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "走 %d"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Sit %d": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sit %d"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "坐 %d"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "No ice estimate during a thaw": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No ice estimate during a thaw"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在回暖，不估冰厚"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Probably no ice yet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probably no ice yet"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可能还没结冰"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ice estimate: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ice estimate: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "估计冰厚：%@"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Estimate: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimate: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "估计：%@"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "It thawed more than it froze over the last week. Ice gets weaker before it gets thinner, so a number would mislead you.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It thawed more than it froze over the last week. Ice gets weaker before it gets thinner, so a number would mislead you."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "过去一周化得比冻得多。冰会先变脆、再变薄，这时候给数字反而会误导你。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Based on air temperatures since October 15. Nobody measured it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on air temperatures since October 15. Nobody measured it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "根据 10 月 15 日以来的气温推算，没有人量过。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Based on air temperatures since the lake was reported frozen on %@. Nobody measured it, and snow, wind and currents can make it thinner.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on air temperatures since the lake was reported frozen on %@. Nobody measured it, and snow, wind and currents can make it thinner."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "根据 %@ 报告封冻以来的气温推算，没有人量过。积雪、风和水流都会让冰更薄。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Based on air temperatures since the cold set in on %@. Nobody measured it, and snow, wind and currents can make it thinner.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on air temperatures since the cold set in on %@. Nobody measured it, and snow, wind and currents can make it thinner."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "根据 %@ 开始持续降温以来的气温推算，没有人量过。积雪、风和水流都会让冰更薄。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Some spots may still be under 4 in. Drill and measure near shore, and turn back if you find less.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some spots may still be under 4 in. Drill and measure near shore, and turn back if you find less."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有些地方可能还不到 4 英寸。先在岸边钻孔量一下，不够就回头。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Drill and measure near shore before you go farther.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drill and measure near shore before you go farther."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先在岸边钻孔量一下，再往里走。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Also a no: the middle of the ice estimate is under 4 inches. The estimate adds up cold days since freeze-up, with a wide range because snow and lake size change how fast ice grows. It never turns a no into a yes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also a no: the middle of the ice estimate is under 4 inches. The estimate adds up cold days since freeze-up, with a wide range because snow and lake size change how fast ice grows. It never turns a no into a yes."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "估计冰厚的中间值不到 4 英寸，也是不去。估算是把封冻以来的冷天累加起来；积雪和湖的大小会影响结冰快慢，所以给的范围比较宽。它不会把“不去”变成“去”。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Past daily temperatures: NOAA Regional Climate Centers (ACIS)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past daily temperatures: NOAA Regional Climate Centers (ACIS)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "过去每天的气温来自 NOAA 区域气候中心（ACIS）"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%d of them are a no today because the ice is probably too thin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d of them are a no today because the ice is probably too thin."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其中 %d 个今天不建议去，因为冰可能太薄。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ice estimate from past temperatures: %@. Nobody measured it, so measure near shore before you go farther.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ice estimate from past temperatures: %@. Nobody measured it, so measure near shore before you go farther."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按过去气温估计的冰厚：%@。没有人量过，先在岸边量一下再往里走。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Fishing regulations, permits and on-site signs still apply. An ice estimate is a guess, not an ice-safety assessment.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fishing regulations, permits and on-site signs still apply. An ice estimate is a guess, not an ice-safety assessment."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仍要遵守钓鱼规定、许可和现场标示。估计的冰厚只是推算，不是冰面安全评估。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "The ice estimate could not load, so this answer is about the weather only. Drill and measure near shore before you go farther.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The ice estimate could not load, so this answer is about the weather only. Drill and measure near shore before you go farther."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冰厚估算没加载出来，所以这个答案只看天气。先在岸边钻孔量一下，再往里走。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ice estimate for %@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ice estimate for %@: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@估计冰厚：%@"
           }
         }
       },

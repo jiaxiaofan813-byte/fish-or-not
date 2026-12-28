@@ -133,6 +133,8 @@ struct LiveCandidate: Equatable {
     let gear: GearAdvice
     var mode: Access = .shore
     var winter: WinterWindow? = nil
+    /// What the ice may have grown to by the morning of this trip.
+    var ice: IceEstimate? = nil
 }
 
 struct LiveAssessment: Equatable {
@@ -161,6 +163,8 @@ struct LiveAssessment: Equatable {
     var iceIn: IceInStatus? = nil
     /// Lakes left out because DNR lists an aeration system or the water moves.
     var hazardousSkipped: Int = 0
+    /// Lakes ruled out today because the ice estimate is under the walking minimum.
+    var thinSkipped: Int = 0
     var shelter = false
 }
 

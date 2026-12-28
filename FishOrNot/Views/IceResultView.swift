@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The answer for an ice trip. The weather decides fish or not; only a measurement can say anything about the ice.
+/// The answer for an ice trip. Weather and the ice estimate can both say no; only a measurement can say the ice meets a minimum.
 struct IceResultView: View {
     let assessment: LiveAssessment
     let store: AppStore
@@ -60,7 +60,7 @@ struct IceResultView: View {
             }
         }
         .alert("Could not open Apple Maps", isPresented: $launchFailed) { Button("OK", role: .cancel) { } }
-        .sheet(isPresented: $measuring) { IceCheckView(store: store, water: best?.water) }
+        .sheet(isPresented: $measuring) { IceCheckView(store: store, water: best?.water, estimate: assessment.goToday ? best?.ice : nil) }
         .sheet(isPresented: $packing) { PackListView(store: store, assessment: assessment, reading: reading) }
     }
 
@@ -92,7 +92,7 @@ struct IceResultView: View {
                         Text(MinnesotaTime.friendlyWindow(best.start, best.end, now: assessment.createdAt)).foregroundStyle(Palette.ice)
                     }
                 } else {
-                    Text([assessment.todayBlock?.message, best == nil ? assessment.note : nil].compactMap { $0 }.joined(separator: " "))
+                    Text([assessment.todayBlock?.message, best == nil ? assessment.note : nil].compactMap { $0 }.joined(separator: " ").unbrokenRanges)
                 }
             }
             .font(.title3.weight(.semibold)).foregroundStyle(.white)
@@ -100,7 +100,7 @@ struct IceResultView: View {
             if !beside { swimmer(size, width: min(size.width * 0.72, 420), height: size.height * 0.21).frame(maxWidth: .infinity).padding(.top, 4) }
         }
         .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 4)
-        .overlay(alignment: .trailing) { if beside { swimmer(size, width: size.width * 0.36, height: size.height * 0.5) } }
+        .overlay(alignment: .trailing) { if beside { swimmer(size, width: size.width * 0.36, height: min(size.height * 0.5, fontSize * 1.5)) } }
     }
 
     @ViewBuilder private func swimmer(_ size: CGSize, width: CGFloat, height: CGFloat) -> some View {
@@ -118,13 +118,15 @@ struct IceResultView: View {
 
     private func iceCard(_ best: LiveCandidate) -> some View {
         let checked = reading != nil, color: Color = reading.map { $0.verdict == .stayOff ? Palette.danger : Palette.ice } ?? Palette.ember
+        let title = reading.map { L10n.text("Ice: %@, %@", IceReading.text($0.inches), $0.kind.title.lowercased()) } ?? best.ice?.headline(for: assessment.goToday ? nil : best.start) ?? L10n.text("Ice not checked")
         return VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Image(systemName: checked ? "ruler.fill" : "exclamationmark.triangle.fill").foregroundStyle(color)
-                Text(reading.map { L10n.text("Ice: %@, %@", IceReading.text($0.inches), $0.kind.title.lowercased()) } ?? L10n.text("Ice not checked"))
+                Text(title)
                     .font(.title3.bold()).accessibilityIdentifier("iceStatus")
             }
-            Text(iceAdvice).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+            if !checked, let ice = best.ice { IceEstimateSummary(estimate: ice) }
+            Text(iceAdvice(best.ice)).font(.subheadline).fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: 8) {
                 if let status = assessment.iceIn {
                     if let reported = status.reported {
@@ -154,9 +156,11 @@ struct IceResultView: View {
         .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(color.opacity(0.55), lineWidth: 1.5))
     }
 
-    private var iceAdvice: String {
+    private func iceAdvice(_ ice: IceEstimate?) -> String {
         switch reading?.verdict {
-        case nil: L10n.text("This answer is about the weather. Nobody publishes live ice thickness, so drill and measure near shore before you go farther.")
+        case nil where ice == nil: L10n.text("The ice estimate could not load, so this answer is about the weather only. Drill and measure near shore before you go farther.")
+        case nil where ice?.patchy == true && ice?.thawing == false: L10n.text("Some spots may still be under 4 in. Drill and measure near shore, and turn back if you find less.")
+        case nil: L10n.text("Drill and measure near shore before you go farther.")
         case .stayOff: L10n.text("Come back when the ice is thicker, or try another lake and measure there.")
         case .keepMoving: L10n.text("Meets the DNR minimum for walking, but not for sitting in one spot for hours. Test again every 150 feet.")
         case .setUp: L10n.text("Meets the DNR minimum for walking and for sitting in one spot for hours. Test again every 150 feet.")
@@ -251,6 +255,9 @@ struct IceResultView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Always a no: wind chill at or below -19°F, gusts above 30 mph, visibility under a mile, thunder, sleet, freezing rain or 2 inches of new snow.")
                     Text("Without a shelter, also a no: wind chill below 0°F or gusts above 20 mph.")
+                    if best.ice != nil {
+                        Text("Also a no: the middle of the ice estimate is under 4 inches. The estimate adds up cold days since freeze-up, with a wide range because snow and lake size change how fast ice grows. It never turns a no into a yes.")
+                    }
                     Text("Everything else is scored for comfort. Hours near sunrise and sunset get a small lift. Trips stay within an hour of daylight. This is not a catch prediction.")
                 }.font(.caption).padding(.top, 8)
             }
@@ -262,6 +269,7 @@ struct IceResultView: View {
                     Text(L10n.text("One forecast for %@ County, taken near %@.", county, reference))
                 }
                 if let cold = assessment.recentCold { Text(L10n.text("Recent temperatures measured at %@.", cold.station)) }
+                if best.ice != nil { Link(destination: AirHistoryService.sourceURL) { Text("Past daily temperatures: NOAA Regional Climate Centers (ACIS)").multilineTextAlignment(.leading) } }
                 Link("View NWS forecast data", destination: best.forecast.sourceURL)
             }.font(.caption).foregroundStyle(Palette.muted)
         }
@@ -274,6 +282,9 @@ struct IceResultView: View {
             if assessment.hazardousSkipped > 0 {
                 Text(L10n.text("%d waters were left out because DNR lists an aeration system or the water moves. Ice there is often thin.", assessment.hazardousSkipped))
                     .font(.subheadline).foregroundStyle(Palette.muted)
+            }
+            if assessment.thinSkipped > 0 {
+                Text(L10n.text("%d of them are a no today because the ice is probably too thin.", assessment.thinSkipped)).font(.subheadline).foregroundStyle(Palette.muted)
             }
             if assessment.routeCount < assessment.compared || assessment.forecastCount < assessment.reachable {
                 Text("Some routes or forecasts were unavailable. The ranking covers only successfully evaluated waters.")
@@ -307,7 +318,8 @@ struct IceResultView: View {
             lines.append(L10n.text("You measured %@. Walking needs at least %@ of this ice.", IceReading.text(reading.inches), IceReading.text(reading.required(IceGuide.walk))))
             return lines.joined(separator: "\n")
         }
-        lines.append(L10n.text("Weather only. Ice thickness is not checked: measure it near shore before you go farther."))
+        if let ice = best.ice, !ice.thawing, reading == nil { lines.append(L10n.text("Ice estimate from past temperatures: %@. Nobody measured it, so measure near shore before you go farther.", ice.text)) }
+        else { lines.append(L10n.text("Weather only. Ice thickness is not checked: measure it near shore before you go farther.")) }
         if best.water.destination(accessID: best.accessPoint.id, for: best.mode) != nil {
             var url = URLComponents(string: "https://maps.apple.com/")!
             url.queryItems = [URLQueryItem(name: "daddr", value: "\(best.accessPoint.latitude),\(best.accessPoint.longitude)"), URLQueryItem(name: "dirflg", value: "d")]

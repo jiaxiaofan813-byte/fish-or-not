@@ -43,4 +43,12 @@ struct TestIceWeather: ForecastProviding {
         .init(station: "Minneapolis-St. Paul International Airport", hours: 72, hoursAboveFreezing: scenario == "ice-thaw" ? 9 : 0, highF: 28, lowF: 3, until: now)
     }
 }
+/// Ten and a half weeks of made-up fall and winter: enough cold to fish by default, a slow start for "ice-thin", a warm last week for "ice-thaw".
+struct TestAirHistory: AirHistoryProviding {
+    let scenario: String
+    func history(near point: GeoPoint, now: Date) async -> AirHistory? {
+        let calendar = MinnesotaTime.calendar, first = calendar.date(byAdding: .day, value: -74, to: calendar.startOfDay(for: now))!
+        return .init(firstDay: first, meansF: (0..<74).map { scenario == "ice-thin" ? 31 : scenario == "ice-thaw" && $0 > 66 ? 36 : 27 })
+    }
+}
 #endif

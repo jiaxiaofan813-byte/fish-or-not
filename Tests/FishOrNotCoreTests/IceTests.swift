@@ -284,12 +284,12 @@ final class IceTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: directory) }
         let now = Date()
         var prefs = Preferences(); prefs.choose(.ice, at: now)
-        let result = try await LiveRecommendationEngine(weather: NWSWeatherService(cacheDirectory: directory), routes: IceRoutes(now: now), iceIn: IceInService(cacheDirectory: directory))
+        let result = try await LiveRecommendationEngine(weather: NWSWeatherService(cacheDirectory: directory), routes: IceRoutes(now: now), iceIn: IceInService(cacheDirectory: directory), air: AirHistoryService(cacheDirectory: directory))
             .plan(catalog: WaterCatalog.bundled(), evidence: SpeciesEvidence.bundled(), origin: origin, preferences: prefs, gear: [], now: now)
         XCTAssertEqual(result.season, .ice)
         XCTAssertGreaterThan(result.forecastCount, 0)
         XCTAssertNotNil(result.recentCold)
         if let best = result.best { XCTAssertEqual(best.winter?.detailed, true) }
-        print("REAL_ICE_PLAN:", result.best?.water.name ?? "none", result.best.map { "\($0.start) \($0.score) \(String(describing: $0.winter))" } ?? "", result.todayBlock.map(\.message) ?? "", result.recentCold.map { "\($0)" } ?? "", result.forecastCount)
+        print("REAL_ICE_PLAN:", result.best?.ice?.text ?? "no estimate", "thin", result.thinSkipped, result.best?.water.name ?? "none", result.best.map { "\($0.start) \($0.score) \(String(describing: $0.winter))" } ?? "", result.todayBlock.map(\.message) ?? "", result.recentCold.map { "\($0)" } ?? "", result.forecastCount)
     }
 }
