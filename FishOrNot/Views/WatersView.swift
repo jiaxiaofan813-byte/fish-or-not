@@ -91,13 +91,13 @@ struct WatersView: View {
                                 ForEach(Access.allCases.filter { water.supportedAccess.contains($0) }) { mode in
                                     Label(mode.displayName, systemImage: mode == .shore ? "figure.fishing" : "sailboat")
                                 }
-                            }.font(.caption).foregroundStyle(selectedWaterID == water.id ? Palette.ink : Palette.lime)
+                            }.font(.caption).foregroundStyle(selectedWaterID == water.id ? Palette.ink : Palette.ice)
                         }.padding(.vertical, 5)
                     }
                     .accessibilityIdentifier("water-" + water.id)
-                    if let store { FavoriteWaterButton(store: store, water: water, color: selectedWaterID == water.id ? Palette.ink : Palette.lime) }
+                    if let store { FavoriteWaterButton(store: store, water: water, color: selectedWaterID == water.id ? Palette.ink : Palette.ice) }
                     }
-                    .listRowBackground(selectedWaterID == water.id ? Palette.lime : Palette.card)
+                    .listRowBackground(selectedWaterID == water.id ? Palette.ice : Palette.card)
                 }
             } header: { Text(L10n.text(waters.count == 1 ? "%d water" : "%d waters", waters.count)).accessibilityIdentifier("waterCount") }
             if waters.isEmpty {

@@ -6,6 +6,7 @@ struct FishOrNotApp: App {
     private let engine: DemoRecommendationEngine
     private let liveEngine: LiveRecommendationEngine
     private let demo: Bool
+    private var clock: () -> Date = { Date() }
 
     init() {
         #if DEBUG
@@ -14,25 +15,34 @@ struct FishOrNotApp: App {
         let todayOnly = scenario == "today"
         demo = scenario == "demo" || todayOnly
         let localStore = AppStore(defaults: suite.flatMap(UserDefaults.init(suiteName:)) ?? .standard)
+        if scenario.hasPrefix("live-") { localStore.preferences.choose(.openWater) }
         if scenario.hasPrefix("live-") && scenario != "live-no-origin" {
             localStore.startingPoint = .init(name: "Minneapolis", coordinate: .init(latitude: 44.9778, longitude: -93.2650), kind: .manual)
         }
-        if scenario.hasPrefix("live-") && scenario != "live-network" && scenario != "live-no-origin" {
+        if scenario.hasPrefix("ice-") {
+            // Fixed to 9 AM in Minnesota so an ice window today does not depend on when the tests run. The network check uses the real clock.
+            let morning = MinnesotaTime.calendar.startOfDay(for: .now).addingTimeInterval(9 * 3600)
+            if scenario != "ice-network" { clock = { morning } }
+            localStore.startingPoint = .init(name: "Minneapolis", coordinate: .init(latitude: 44.9778, longitude: -93.2650), kind: .manual)
+            localStore.preferences.choose(.ice)
+            liveEngine = scenario == "ice-network" ? .init(weather: NWSWeatherService(), routes: MapKitRouteService.shared, iceIn: IceInService())
+                : .init(weather: TestIceWeather(scenario: scenario, now: morning), routes: TestRoutes(delay: scenario == "ice-slow" ? 1.2 : 0, now: morning), iceIn: nil)
+        } else if scenario.hasPrefix("live-") && scenario != "live-network" && scenario != "live-no-origin" {
             liveEngine = .init(weather: TestWeather(fail: scenario == "live-weather-error", noWindow: scenario == "live-no-window"), routes: TestRoutes(delay: scenario == "live-slow" ? 2 : 0))
-        } else { liveEngine = .init(weather: NWSWeatherService(), routes: MapKitRouteService.shared) }
+        } else { liveEngine = .init(weather: NWSWeatherService(), routes: MapKitRouteService.shared, iceIn: IceInService()) }
         engine = DemoRecommendationEngine(windows: todayOnly ? [DemoRecommendationEngine.fixtures[0]] : DemoRecommendationEngine.fixtures)
         _store = State(initialValue: localStore)
         #else
         engine = DemoRecommendationEngine()
         demo = false
-        liveEngine = .init(weather: NWSWeatherService(), routes: MapKitRouteService.shared)
+        liveEngine = .init(weather: NWSWeatherService(), routes: MapKitRouteService.shared, iceIn: IceInService())
         _store = State(initialValue: AppStore())
         #endif
     }
     var body: some Scene {
         WindowGroup {
-            HomeView(store: store, engine: engine, liveEngine: liveEngine, demo: demo)
-                .tint(Palette.lime)
+            HomeView(store: store, engine: engine, liveEngine: liveEngine, demo: demo, clock: clock)
+                .tint(Palette.ice)
                 .preferredColorScheme(.dark)
         }
     }

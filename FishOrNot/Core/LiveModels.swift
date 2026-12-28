@@ -67,10 +67,16 @@ struct SpeciesEvidence: Codable, Equatable {
 struct ForecastHour: Codable, Equatable {
     let start: Date
     let end: Date
-    let fahrenheit: Double
-    let windMPH: Double
-    let rainPercent: Double
-    let summary: String
+    var fahrenheit: Double
+    var windMPH: Double
+    var rainPercent: Double
+    var summary: String
+    // Winter detail from the NWS grid, present only when an ice trip asked for it.
+    var gustMPH: Double? = nil
+    var windChillF: Double? = nil
+    var visibilityMiles: Double? = nil
+    var snowInches: Double? = nil
+    var iceInches: Double? = nil
     var excludedWeather: Bool {
         ["thunder", "snow", "sleet", "freezing", "ice"].contains { summary.lowercased().contains($0) }
     }
@@ -125,6 +131,8 @@ struct LiveCandidate: Equatable {
     let windMPH: Double
     let rainPercent: Double
     let gear: GearAdvice
+    var mode: Access = .shore
+    var winter: WinterWindow? = nil
 }
 
 struct LiveAssessment: Equatable {
@@ -146,16 +154,25 @@ struct LiveAssessment: Equatable {
         return MinnesotaTime.calendar.isDate(best.start, inSameDayAs: createdAt) && best.score >= 65
     }
     var weatherAreaCount: Int = 0
+    var season: Season = .openWater
+    /// Why today has no window, for the nearest reachable lake.
+    var todayBlock: IceBlock? = nil
+    var recentCold: RecentCold? = nil
+    var iceIn: IceInStatus? = nil
+    /// Lakes left out because DNR lists an aeration system or the water moves.
+    var hazardousSkipped: Int = 0
+    var shelter = false
 }
 
 enum PlanningIssue: Error, Equatable {
-    case location, speciesData, routes, forecasts, cancelled
+    case location, speciesData, routes, forecasts, iceData, cancelled
     var message: String {
         switch self {
         case .location: return L10n.text("Choose a starting point to compare real drive times.")
         case .speciesData: return L10n.text("Species records could not be loaded. No species have been guessed.")
         case .routes: return L10n.text("Driving routes are unavailable. Check your connection or choose another starting point.")
-        case .forecasts: return L10n.text("Current forecasts are unavailable. No demo forecast has been substituted.")
+        case .forecasts: return L10n.text("Weather forecasts are unavailable. The National Weather Service may be down. Try again in a few minutes.")
+        case .iceData: return L10n.text("The lake safety list could not be loaded, so no ice trip is suggested.")
         case .cancelled: return L10n.text("Search cancelled.")
         }
     }
@@ -174,10 +191,28 @@ enum MinnesotaTime {
         let f = DateIntervalFormatter(); f.locale = .current; f.timeZone = calendar.timeZone; f.dateStyle = .medium; f.timeStyle = .short
         return f.string(from: start, to: end)
     }
+    /// "Today, 2 – 5 PM": the day in words when it is close, and whole hours only.
+    static func friendlyWindow(_ start: Date, _ end: Date, now: Date) -> String {
+        let f = DateIntervalFormatter(); f.locale = .current; f.timeZone = calendar.timeZone; f.dateTemplate = "j"
+        let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: start)).day ?? 0
+        let day = days == 0 ? L10n.text("Today") : days == 1 ? L10n.text("Tomorrow") : date(start)
+        return L10n.text("%@, %@", day, f.string(from: start, to: end))
+    }
 }
 
 protocol ForecastProviding: Sendable {
     func forecast(at point: GeoPoint) async throws -> ForecastSnapshot
+    /// Adds gusts, wind chill, visibility and snow. Returns the snapshot unchanged when the detail is unavailable.
+    func addingWinterDetail(to snapshot: ForecastSnapshot, at point: GeoPoint) async -> ForecastSnapshot
+    func recentCold(near point: GeoPoint) async -> RecentCold?
+}
+extension ForecastProviding {
+    func addingWinterDetail(to snapshot: ForecastSnapshot, at point: GeoPoint) async -> ForecastSnapshot { snapshot }
+    func recentCold(near point: GeoPoint) async -> RecentCold? { nil }
+}
+/// Dates lakes froze over this winter, keyed by DNR lake number. Empty when nothing is published or reachable.
+protocol IceInProviding: Sendable {
+    func reported(winter: Int) async -> [String: Date]
 }
 protocol RouteProviding: Sendable {
     func route(from origin: GeoPoint, to destination: GeoPoint) async throws -> RouteEstimate

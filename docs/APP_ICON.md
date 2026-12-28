@@ -1,6 +1,14 @@
 # Fish or Not app icon
 
-Minimal fish silhouette with question-mark negative space, using the app's dark pine and lime palette. No text, border, or pre-rendered outer corner mask. The shipped asset is `FishOrNot/Assets.xcassets/AppIcon.appiconset/fish-or-not-icon-v1.png`: 1024 × 1024, opaque PNG, shared by the iPhone/iPad universal app icon slot. Small-size appearance was visually checked at 60 px.
+## Current: winter icon
+
+`FishOrNot/Assets.xcassets/AppIcon.appiconset/fish-or-not-icon-winter.png`, 1024 × 1024, opaque, no text and no rounded corners. A walleye looks up through a round hole in blue ice, in the same painted style as the home screen. The artwork was generated and then exported at the required size.
+
+## Original icon
+
+Kept at `docs/icon-original.png` for the open-water season. The notes below describe it.
+
+Minimal fish silhouette with question-mark negative space, using the app's dark pine and lime palette. No text, border, or pre-rendered outer corner mask. The asset is 1024 × 1024, opaque PNG, shared by the iPhone/iPad universal app icon slot. Small-size appearance was visually checked at 60 px.
 
 Created with the built-in image generation tool, then exported to the required asset dimensions with macOS image utilities. The original generated images are preserved outside the repository; the app consumes the workspace PNG above. Palette values below are design targets, not a claim that every raster pixel is exactly one of two colors.
 

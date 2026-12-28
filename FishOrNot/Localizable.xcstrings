@@ -710,23 +710,6 @@
         }
       }
     },
-    "home.action.hint": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Find a fishing plan using demo data and your preferences"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "根据演示数据和你的偏好查找钓鱼计划"
-          }
-        }
-      }
-    },
     "home.checking": {
       "extractionState": "manual",
       "localizations": {
@@ -757,74 +740,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "少点猜测，\n多点垂钓。"
-          }
-        }
-      }
-    },
-    "home.horizon": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The next 5 days · Matched to your preferences"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未来 5 天 · 根据你的偏好筛选"
-          }
-        }
-      }
-    },
-    "home.subtitle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your next good day on the water starts here."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下一次钓鱼好时光，从这里开始。"
-          }
-        }
-      }
-    },
-    "home.tapEye": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap to find your window."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "轻点寻找最佳时机。"
-          }
-        }
-      }
-    },
-    "home.window": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Find your best fishing window."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "找到适合你的钓鱼时段。"
           }
         }
       }
@@ -2410,23 +2325,6 @@
         }
       }
     },
-    "Apple Maps · NOAA/NWS · Minnesota DNR": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Maps · NOAA/NWS · Minnesota DNR"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple 地图 · NOAA/NWS · 明尼苏达 DNR"
-          }
-        }
-      }
-    },
     "Available hourly forecast through %@. Missing hours are excluded.": {
       "extractionState": "manual",
       "localizations": {
@@ -2695,23 +2593,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "比较范围"
-          }
-        }
-      }
-    },
-    "Current forecasts are unavailable. No demo forecast has been substituted.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Current forecasts are unavailable. No demo forecast has been substituted."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暂时无法获取有效天气预报，不会用演示数据替代。"
           }
         }
       }
@@ -3154,23 +3035,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "根据日照时段、风、雨和气温舒适度排序，不是咬口或冰面安全预测。"
-          }
-        }
-      }
-    },
-    "Real Apple Maps drive times and NOAA/NWS hourly forecasts. Open-water planning only.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Real Apple Maps drive times and NOAA/NWS hourly forecasts. Open-water planning only."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用真实 Apple 地图车程及 NOAA/NWS 逐小时预报，仅供开放水面规划。"
           }
         }
       }
@@ -4583,6 +4447,4290 @@
           }
         }
       }
+    },
+    "Any": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不限"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Small": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Medium": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Large": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Shelters left on the ice have a removal deadline in late winter. Overnight ones need reflective strips.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shelters left on the ice have a removal deadline in late winter. Overnight ones need reflective strips."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "留在冰上的小屋，冬末有撤走的最后期限。过夜的要贴反光条。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "DNR ice shelter rules": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR ice shelter rules"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR 冰屋规定"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "The aerated lakes list is from the %@ winter, the latest DNR has published. Newer systems may be missing, so watch for Thin Ice signs.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The aerated lakes list is from the %@ winter, the latest DNR has published. Newer systems may be missing, so watch for Thin Ice signs."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "增氧湖名单是 %@ 冬季的，是 DNR 目前公布的最新一份，可能缺少新装的设备。到了湖边，留意写着 Thin Ice 的薄冰警示牌。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Weather forecasts are unavailable. The National Weather Service may be down. Try again in a few minutes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather forecasts are unavailable. The National Weather Service may be down. Try again in a few minutes."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "现在拿不到天气预报，可能是美国国家气象局的服务出了问题。过几分钟再试。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ice check": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ice check"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "量冰厚"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "What does the tape say?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What does the tape say?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尺子量出多少？"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "STAY OFF.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "STAY OFF."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "别上冰。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "WALK, DON'T SIT.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WALK, DON'T SIT."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "能走，别久坐。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "MEETS THE MINIMUM.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MEETS THE MINIMUM."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "达到最低标准。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Drill a hole near shore, hook the tape under the ice, then drag the ice below to match.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drill a hole near shore, hook the tape under the ice, then drag the ice below to match."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在岸边钻个洞，把尺子钩住冰的底面，再把下面的冰拖到同样的厚度。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Walking needs at least %@ of this ice.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walking needs at least %@ of this ice."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这种冰至少要 %@ 才能走上去。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Enough for walking. Sitting in one spot for over 2 hours needs %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enough for walking. Sitting in one spot for over 2 hours needs %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "够走路。在一个地方坐两小时以上，要 %@。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Enough by DNR guidelines for one person to walk and sit for hours. Keep people and gear spread out.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enough by DNR guidelines for one person to walk and sit for hours. Keep people and gear spread out."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按 DNR 的标准，一个人可以走，也可以坐几个小时。人和装备都要分开放。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ice thickness": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ice thickness"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冰层厚度"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Not measured": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not measured"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没量"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Thinner": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thinner"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "薄一点"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Thicker": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thicker"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "厚一点"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Kind of ice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kind of ice"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冰的种类"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Clear ice is hard, blue or see-through.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear ice is hard, blue or see-through."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清冰很硬，发蓝或透明。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "White or snowy ice is about half as strong, so every minimum doubles.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White or snowy ice is about half as strong, so every minimum doubles."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "白冰或雪冰的强度大约只有一半，所以每项要求都翻倍。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Cars and trucks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cars and trucks"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "汽车和卡车"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "DNR reference numbers only. This app never clears a vehicle to drive on ice.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR reference numbers only. This app never clears a vehicle to drive on ice."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只是 DNR 的参考数字。这个 App 不会告诉你可以开车上冰。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "DNR ice thickness guidelines": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR ice thickness guidelines"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR 冰厚标准"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%@ to %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ to %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 到 %@"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Meets minimum": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meets minimum"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "达到最低标准"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Low end of range": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low end of range"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刚到下限"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Not enough": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不够"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Saved for today": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved for today"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天的读数已保存"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Save this reading": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save this reading"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存这次读数"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "On the ice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the ice"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上冰以后"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Test again every 150 feet. One hole says nothing about the next.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test again every 150 feet. One hole says nothing about the next."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每走 150 英尺（约 45 米）再测一次。一个洞说明不了下一处。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Keep away from inlets, springs, bridges, pressure ridges and dark patches.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep away from inlets, springs, bridges, pressure ridges and dark patches."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "远离进水口、泉眼、桥、冰脊和发黑的地方。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Wear a float suit or life jacket, and never go alone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wear a float suit or life jacket, and never go alone."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "穿浮力服或救生衣，不要一个人去。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "No ice is ever 100% safe. These are DNR minimums, not a promise.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No ice is ever 100% safe. These are DNR minimums, not a promise."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有百分之百安全的冰。这些是 DNR 的最低标准，不是保证。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Your readings here": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your readings here"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你在这里量过的"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Delete reading": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete reading"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除这条读数"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Only today's reading counts. Ice changes overnight.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only today's reading counts. Ice changes overnight."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有今天的读数算数，冰过一夜就会变。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Drag down": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag down"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "往下拖"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Walking minimum": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walking minimum"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "走路最低要求"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Lake information": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lake information"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "湖泊信息"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "DNR ID: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR ID: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR 编号：%@"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Updated %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新于 %@"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Fish survey": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fish survey"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鱼类调查"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Depth map": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depth map"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "水深图"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Stocking": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stocking"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放鱼记录"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Water quality": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water quality"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "水质"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Water levels": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water levels"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "水位"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Special regulations": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Special regulations"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "特殊规定"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Fish consumption guidance": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fish consumption guidance"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "食用建议"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Official lake reports, maps & regulations": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Official lake reports, maps & regulations"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "官方湖泊报告、地图和规定"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "All recorded fish (DNR names)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All recorded fish (DNR names)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部有记录的鱼（DNR 英文名）"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Area: %@ acres": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Area: %@ acres"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "面积：%@ 英亩"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Maximum depth: %@ ft": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum depth: %@ ft"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最深：%@ 英尺"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ice here": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ice here"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这里的冰"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "DNR lists an aeration system here (%@ list). Expect open water and thin ice. The app never suggests this lake for ice fishing.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR lists an aeration system here (%@ list). Expect open water and thin ice. The app never suggests this lake for ice fishing."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR 名单上这里有增氧设备（%@ 名单），会有开着的水面和薄冰。App 不会推荐来这里冰钓。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "DNR aerated lakes list": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR aerated lakes list"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR 增氧湖名单"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Moving or very large water. DNR warns that ice over currents is often dangerous. The app never suggests it for ice fishing.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moving or very large water. DNR warns that ice over currents is often dangerous. The app never suggests it for ice fishing."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这里是流动或特别大的水域。DNR 提醒，水流上面的冰往往很危险。App 不会推荐来这里冰钓。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Usually freezes over around %@ (%d years of records)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usually freezes over around %@ (%d years of records)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通常在 %@ 前后封冻（%d 年记录）"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "DNR ice-in dates": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR ice-in dates"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR 封冻日期"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Your last reading: %@ on %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your last reading: %@ on %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你上次量的：%@，%@"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Check the ice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the ice"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "量冰厚"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Choose a lake": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a lake"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选一个湖"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%d waters · Minnesota DNR directory": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d waters · Minnesota DNR directory"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 个水域 · 明尼苏达 DNR 名录"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Recorded fish": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorded fish"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有记录的鱼"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%d waters in the statewide DNR directory.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d waters in the statewide DNR directory."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全州 DNR 名录里有 %d 个水域。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Search or filter the directory, then choose a water to see species and public access.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search or filter the directory, then choose a water to see species and public access."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索或筛选，再选一个水域，看有什么鱼、从哪里进。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Season": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Season"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "季节"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "I have a fishing shelter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I have a fishing shelter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我有冰钓帐篷或小屋"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "With a shelter, colder and windier days can be a yes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With a shelter, colder and windier days can be a yes."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有帐篷的话，更冷、风更大的日子也可能是“钓”。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "The app switches to ice in December and back in April.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app switches to ice in December and back in April."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 会在 12 月自动切到冰钓，4 月切回来。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Real Apple Maps drive times and NOAA/NWS forecasts. The app never estimates how thick the ice is.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Real Apple Maps drive times and NOAA/NWS forecasts. The app never estimates how thick the ice is."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "车程来自 Apple 地图，天气来自 NOAA/NWS。App 不会估算冰有多厚。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Shelter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shelter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有帐篷"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "No shelter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No shelter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没帐篷"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Fishing shelter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fishing shelter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冰钓帐篷"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Yes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "No": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Lakes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lakes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "湖泊"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Hooks: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hooks: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鱼钩：%@"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Natural bait: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Natural bait: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "活饵：%@"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Artificial lures: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artificial lures: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "假饵：%@"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Lures: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lures: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "假饵：%@"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "DNR tackle guidance · check local bait rules": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR tackle guidance · check local bait rules"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR 钓具建议 · 请先查当地用饵规定"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ice trips cover bluegill, crappie, yellow perch, walleye and northern pike. Any of them can be picked until you change this.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ice trips cover bluegill, crappie, yellow perch, walleye and northern pike. Any of them can be picked until you change this."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冰钓支持蓝鳃、刺盖、黄鲈、大眼梭鲈和白斑狗鱼。改选之前，App 会在这五种里挑。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Packed.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Packed."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "都带齐了。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Pack list": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pack list"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "装备清单"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Measure the ice and this list adds what fits it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measure the ice and this list adds what fits it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "量过冰厚后，清单会加上适合的装备。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "DNR ice safety gear": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR ice safety gear"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR 冰上安全装备"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Clear all ticks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear all ticks"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清空勾选"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Compares nearby lakes, drives and forecasts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compares nearby lakes, drives and forecasts"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比较附近的湖、车程和天气"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Tap the hole": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the hole"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点一下冰洞"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Fish to target here": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fish to target here"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这里可以钓什么"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "All recorded species & tackle guide": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All recorded species & tackle guide"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部鱼种和钓具指南"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%@ County reference weather": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ County reference weather"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 县参考天气"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Shared across this county, using the forecast near %@. Conditions can vary across the county, especially wind on large lakes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared across this county, using the forecast near %@. Conditions can vary across the county, especially wind on large lakes."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全县共用一份预报，取自 %@ 附近。各处会有差别，大湖上的风尤其不同。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%d county weather requests; lakes in the same county share one forecast.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d county weather requests; lakes in the same county share one forecast."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查了 %d 个县的天气；同一个县的湖共用一份预报。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "FISH.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FISH."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "钓！"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "NOT THIS WEEK.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOT THIS WEEK."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这周不钓。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "NOTHING IN RANGE.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOTHING IN RANGE."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "范围内没有湖。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "You measured %@. Walking needs at least %@ of this ice.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You measured %@. Walking needs at least %@ of this ice."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你量到 %@。这种冰至少要 %@ 才能走上去。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ice: %@, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ice: %@, %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冰厚：%@，%@"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ice not checked": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ice not checked"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冰还没量"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Reported frozen over on %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reported frozen over on %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNR 记录 %@ 已封冻"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Usually freezes over around %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usually freezes over around %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通常在 %@ 前后封冻"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Above freezing for %d of the last %d hours nearby. Test more often.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Above freezing for %d of the last %d hours nearby. Test more often."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "附近过去 %2$d 小时里有 %1$d 小时在冰点以上，要量得更勤。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Mostly below freezing for the last %d hours nearby.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostly below freezing for the last %d hours nearby."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "附近过去 %d 小时基本都在冰点以下。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "It will be above freezing during this trip.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It will be above freezing during this trip."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这趟行程中气温会升到冰点以上。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Measure again": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measure again"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再量一次"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "This answer is about the weather. Nobody publishes live ice thickness, so drill and measure near shore before you go farther.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This answer is about the weather. Nobody publishes live ice thickness, so drill and measure near shore before you go farther."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个答案只看天气。没有人公布实时冰厚，所以先在岸边钻孔量一量，再往里走。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Come back when the ice is thicker, or try another lake and measure there.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come back when the ice is thicker, or try another lake and measure there."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等冰更厚再来，或者换一个湖，到那里再量。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Meets the DNR minimum for walking, but not for sitting in one spot for hours. Test again every 150 feet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meets the DNR minimum for walking, but not for sitting in one spot for hours. Test again every 150 feet."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "达到 DNR 走路的最低标准，但不够在一处坐几个小时。每走 150 英尺（约 45 米）再测一次。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Meets the DNR minimum for walking and for sitting in one spot for hours. Test again every 150 feet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meets the DNR minimum for walking and for sitting in one spot for hours. Test again every 150 feet."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "达到 DNR 走路和久坐的最低标准。每走 150 英尺（约 45 米）再测一次。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Today's trip": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's trip"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天去这里"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Where you measured": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where you measured"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你量过的湖"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Next good window": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next good window"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一个好时段"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%@ County · %d min drive": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ County · %d min drive"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 县 · 开车 %d 分钟"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Feels like": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feels like"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体感"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Gusts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gusts"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "阵风"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Wind": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wind"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "风"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "New snow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New snow"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新雪"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Snow or rain": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snow or rain"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "降雪或雨"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Why this answer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why this answer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为什么这么说"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Gust and visibility details were unavailable, so sustained wind was used instead.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gust and visibility details were unavailable, so sustained wind was used instead."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没拿到阵风和能见度数据，这次用的是平均风速。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "How the answer works": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How the answer works"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "怎么判断的"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Always a no: wind chill at or below -19°F, gusts above 30 mph, visibility under a mile, thunder, sleet, freezing rain or 2 inches of new snow.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always a no: wind chill at or below -19°F, gusts above 30 mph, visibility under a mile, thunder, sleet, freezing rain or 2 inches of new snow."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一定不钓：体感温度 -28°C 或更低、阵风超过 48 公里/小时、能见度不到 1.6 公里、打雷、雨夹雪、冻雨，或新雪达到 5 厘米。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Without a shelter, also a no: wind chill below 0°F or gusts above 20 mph.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without a shelter, also a no: wind chill below 0°F or gusts above 20 mph."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有帐篷时，体感低于 -18°C 或阵风超过 32 公里/小时也不钓。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Everything else is scored for comfort. Hours near sunrise and sunset get a small lift. Trips stay within an hour of daylight. This is not a catch prediction.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything else is scored for comfort. Hours near sunrise and sunset get a small lift. Trips stay within an hour of daylight. This is not a catch prediction."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其余按舒适程度打分，日出日落前后略微加分。行程不会比日出早、比日落晚超过一小时。这不是在预测能不能钓到鱼。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "One forecast for %@ County, taken near %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One forecast for %@ County, taken near %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 县共用一份预报，取自 %@ 附近。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Recent temperatures measured at %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent temperatures measured at %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近几天的气温来自 %@ 气象站。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%d waters were left out because DNR lists an aeration system or the water moves. Ice there is often thin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d waters were left out because DNR lists an aeration system or the water moves. Ice there is often thin."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排除了 %d 个水域：DNR 名单上有增氧设备，或者水是流动的，那里的冰往往偏薄。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Walleye and northern pike close on inland waters after %@. Panfish stay open.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walleye and northern pike close on inland waters after %@. Panfish stay open."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内陆水域的大眼梭鲈和白斑狗鱼在 %@ 之后禁钓，蓝鳃、刺盖和黄鲈照常开放。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Some lakes have their own rules, and thin spots can hide under snow. Check both locally.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some lakes have their own rules, and thin spots can hide under snow. Check both locally."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有些湖有自己的规定，雪下面也可能藏着薄冰。去之前都要在当地确认。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Feels like %@, gusts to %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feels like %@, gusts to %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体感 %@，阵风 %@"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Weather only. Ice thickness is not checked: measure it near shore before you go farther.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather only. Ice thickness is not checked: measure it near shore before you go farther."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只看了天气，没有检查冰厚：先在岸边量一量，再往里走。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Jig a spoon or minnow close to the bottom. Low light is the best time.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jig a spoon or minnow close to the bottom. Low light is the best time."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用亮片或小鱼贴着湖底轻轻抖。光线暗的时候最好。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Set a tip-up with a minnow in 6 to 15 feet of water.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a tip-up with a minnow in 6 to 15 feet of water."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 2 到 4.5 米深的地方放一个挂小鱼的翘旗钓组。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Start near the bottom, then work up. Crappies often hang in the middle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start near the bottom, then work up. Crappies often hang in the middle."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从湖底开始，慢慢往上找。刺盖常常停在中层。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Keep a small jig moving just off the bottom.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep a small jig moving just off the bottom."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让小铅头钩在离底一点点的地方一直动。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Fish a tiny jig and wax worm slowly, near the bottom.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fish a tiny jig and wax worm slowly, near the bottom."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用小铅头钩挂蜡虫，贴近湖底慢慢钓。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "No good window for an ice trip in the next five days of forecasts.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No good window for an ice trip in the next five days of forecasts."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未来五天的预报里，没有适合冰钓的时段。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Chosen for wind chill, gusts, snow and light. The app has not checked the ice.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chosen for wind chill, gusts, snow and light. The app has not checked the ice."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按体感温度、阵风、降雪和光线挑的。App 没有检查冰况。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Yellow perch": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yellow perch"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黄鲈"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Northern pike": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Northern pike"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "白斑狗鱼"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Walleye": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walleye"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大眼梭鲈"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Crappie (any)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crappie (any)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刺盖太阳鱼（不限种类）"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Bass (largemouth or smallmouth)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bass (largemouth or smallmouth)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黑鲈（大口或小口）"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Small long-shank hook, #8–12": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small long-shank hook, #8–12"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小号长柄钩，8–12 号"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Small worm piece, waxworm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small worm piece, waxworm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一小段蚯蚓、蜡虫"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Tiny jig, small fly": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiny jig, small fly"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "微型铅头钩、小毛钩"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Light-wire hook, #4–8": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light-wire hook, #4–8"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "细丝钩，4–8 号"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Small minnow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small minnow"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小活鱼"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Tube jig, curly-tail grub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tube jig, curly-tail grub"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管状软饵、卷尾软虫"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Small bait hook, #6–10": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small bait hook, #6–10"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小号饵钩，6–10 号"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Worm piece, small minnow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Worm piece, small minnow"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一段蚯蚓、小活鱼"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Small jig, beetle spinner": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small jig, beetle spinner"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小铅头钩、甲虫旋转亮片"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Offset worm hook, 1/0–3/0": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offset worm hook, 1/0–3/0"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "曲柄钩，1/0–3/0"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Nightcrawler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nightcrawler"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大蚯蚓"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Soft plastic worm, crankbait, spinnerbait": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soft plastic worm, crankbait, spinnerbait"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "软虫、胖子米诺、复合亮片"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Octopus hook, #4–6": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Octopus hook, #4–6"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "章鱼钩，4–6 号"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Minnow, leech, nightcrawler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minnow, leech, nightcrawler"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小鱼、水蛭、大蚯蚓"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Jig, minnow-style crankbait": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jig, minnow-style crankbait"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "铅头钩、米诺"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Strong bait hook, #4–6; bite-resistant leader": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strong bait hook, #4–6; bite-resistant leader"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结实的饵钩，4–6 号；防咬前导线"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Legal bait-shop minnow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legal bait-shop minnow"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "渔具店买的合法活饵小鱼"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Spoon, spinnerbait, jerkbait": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spoon, spinnerbait, jerkbait"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "亮片、复合亮片、抽停饵"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Choose a species": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a species"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先选一种鱼"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Species-specific guidance not yet available": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Species-specific guidance not yet available"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这种鱼还没有专门建议"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Check official species guidance": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check official species guidance"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看官方建议"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Check species-specific tackle before fishing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check species-specific tackle before fishing"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出发前先查这种鱼用什么钓具"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ice"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冰钓"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Open water": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open water"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "明水钓"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Clear ice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear ice"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清冰"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "White ice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White ice"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "白冰"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "On foot": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On foot"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步行"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Sit for hours": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sit for hours"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "久坐几小时"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Snowmobile, small ATV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snowmobile, small ATV"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "雪地摩托、小型 ATV"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Side-by-side ATV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Side-by-side ATV"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "并排座 ATV"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Small car or SUV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small car or SUV"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小汽车或 SUV"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Truck": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truck"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "卡车"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%@ in": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ in"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 英寸"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Not enough light left today for the drive and your trip.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough light left today for the drive and your trip."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天剩下的天光不够开车过去再钓一场。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Wind chill down to %@ today.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wind chill down to %@ today."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天体感最低 %@。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Gusts up to %@ today.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gusts up to %@ today."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天阵风最高 %@。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Visibility drops below a mile today.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visibility drops below a mile today."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天能见度不到 1.6 公里。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Storms, sleet or freezing rain today.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storms, sleet or freezing rain today."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天有风暴、雨夹雪或冻雨。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Heavy snow today.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heavy snow today."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天有大雪。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Cold and wind together make today a rough one.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cold and wind together make today a rough one."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天又冷又有风，出去会很难受。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "The lake safety list could not be loaded, so no ice trip is suggested.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The lake safety list could not be loaded, so no ice trip is suggested."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没能读取湖泊安全名单，所以这次不推荐冰钓。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Today": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Tomorrow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomorrow"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "明天"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%@, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@，%@"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Every time": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every time"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每次都带"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "For your fish": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For your fish"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "钓这种鱼用"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "For the ice you measured": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For the ice you measured"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按你量的冰厚"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "For your shelter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For your shelter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帐篷用"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Float suit or foam life jacket": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Float suit or foam life jacket"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浮力服或泡沫救生衣"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Wear it. Do not rely on an inflatable in the cold.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wear it. Do not rely on an inflatable in the cold."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要穿在身上。天冷时别指望充气式的。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ice picks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ice picks"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冰锥"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Around your neck, not in the sled. They pull you out.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Around your neck, not in the sled. They pull you out."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "挂在脖子上，别放雪橇里。落水时靠它爬出来。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ice chisel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ice chisel"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冰凿"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Strike ahead of every few steps.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strike ahead of every few steps."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每走几步先往前凿一下。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Tape measure": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tape measure"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "卷尺"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Measure the hole, do not guess.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measure the hole, do not guess."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "量，不要猜。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Whistle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whistle"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "哨子"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Ice cleats": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ice cleats"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冰爪"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Charged phone, kept warm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charged phone, kept warm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "充满电的手机，贴身保暖"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Tell someone which lake and when you will be back.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell someone which lake and when you will be back."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "告诉别人你去哪个湖、几点回来。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Face cover, mitts and hand warmers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face cover, mitts and hand warmers"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "面罩、连指手套和暖手宝"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "It will feel colder than the thermometer says.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It will feel colder than the thermometer says."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体感会比温度计上更冷。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "%d-inch auger": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d-inch auger"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 英寸冰钻"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Pike need the wider hole.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pike need the wider hole."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狗鱼需要大一点的洞。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Big enough for this fish.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Big enough for this fish."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "钓这种鱼够用。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Medium ice rod": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium ice rod"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中等硬度的冰钓竿"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Jig or spoon tipped with a minnow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jig or spoon tipped with a minnow"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "铅头钩或亮片，挂一条小鱼"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Fish it close to the bottom.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fish it close to the bottom."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "贴近湖底钓。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Tip-up for your second line": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip-up for your second line"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第二根线用翘旗钓组"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Stay within 200 feet of it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stay within 200 feet of it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人要在 200 英尺（约 60 米）以内。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Tip-up with a strong leader": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip-up with a strong leader"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翘旗钓组，配结实的前导线"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Sucker or shiner minnows": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sucker or shiner minnows"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "吸口鱼或银鱼做活饵"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Try 6 to 15 feet of water.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try 6 to 15 feet of water."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "试试 2 到 4.5 米深的水。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Short, soft panfish rod": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short, soft panfish rod"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "短而软的小鱼竿"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Small ice jig and a bobber": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small ice jig and a bobber"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小冰钓铅头钩配浮漂"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Crappies often hang between the bottom and the ice.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crappies often hang between the bottom and the ice."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刺盖常停在湖底和冰面之间。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Crappie minnows or wax worms": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crappie minnows or wax worms"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小活鱼或蜡虫"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Small jig or spoon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small jig or spoon"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小铅头钩或亮片"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Keep it near the bottom.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep it near the bottom."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持在湖底附近。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Wax worms or small minnows": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wax worms or small minnows"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蜡虫或小活鱼"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Tiny ice jig and a small bobber": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiny ice jig and a small bobber"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "微型铅头钩配小浮漂"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Wax worms": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wax worms"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蜡虫"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Fishing license": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fishing license"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "钓鱼证"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Two lines are allowed through the ice, one on designated trout water.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two lines are allowed through the ice, one on designated trout water."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冰钓可以用两根线，指定鳟鱼水域只能用一根。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "One light sled, on foot": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One light sled, on foot"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一个轻便雪橇，步行拖着"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Leave the shelter and chair until you measure enough to sit for hours.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave the shelter and chair until you measure enough to sit for hours."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "量到够久坐的厚度之前，先别带帐篷和椅子上去。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Sled, bucket or chair": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sled, bucket or chair"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "雪橇、桶或椅子"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Spread people and gear apart.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spread people and gear apart."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人和装备分开放。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Power auger if you have one": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Power auger if you have one"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有电钻就带上"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "A hand auger is enough": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A hand auger is enough"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手摇冰钻就够了"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Thick ice is slow work by hand.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thick ice is slow work by hand."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "冰厚时手摇很慢。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Shelter and ice anchors": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shelter and ice anchors"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帐篷和冰锚"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Anchor it before you open it in wind.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anchor it before you open it in wind."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有风时先固定再撑开。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Carbon monoxide detector": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carbon monoxide detector"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一氧化碳报警器"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Needed with any heater inside.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needed with any heater inside."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "里面用任何取暖器都要有。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Open vents, one high and one low": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open vents, one high and one low"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "留通风口，一高一低"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Changes save on this device and apply to the next recommendation.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes save on this device and apply to the next recommendation."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "改动保存在这台设备上，下次推荐时生效。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Current location is kept only for this session. A city or address you choose is saved on this device.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current location is kept only for this session. A city or address you choose is saved on this device."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前位置只在这次使用中保留；你选的城市或地址会存在这台设备上。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Fewer than five supported species are recorded here. Explore the guide for other species; their presence at this water is not confirmed.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fewer than five supported species are recorded here. Explore the guide for other species; their presence at this water is not confirmed."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这里有记录的鱼不到五种。其他鱼可以看指南，但不确定这里有没有。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Fewer than three supported species are recorded at this water.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fewer than three supported species are recorded at this water."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个水域有记录的鱼不到三种。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Highlighted: simplest starting approach among recorded species. This is a general tackle-based suggestion, not a measured catch forecast.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highlighted: simplest starting approach among recorded species. This is a general tackle-based suggestion, not a measured catch forecast."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标出来的是最容易上手的一种。这是按钓具给的一般建议，不是上鱼预测。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "No matched public access record is available. This water can be explored and saved, but is excluded from trip recommendations and navigation.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matched public access record is available. This water can be explored and saved, but is excluded from trip recommendations and navigation."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有找到公共入口记录。这个水域可以浏览和收藏，但不会被推荐，也不能导航。"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Quick search compares up to 12 nearest eligible waters; Customize search can expand this to 60. Both use your selected scope, using one verified access per water and actual driving time. Narrow by county, miles or favorites to compare other waters. Radius uses straight-line miles. This is not an exhaustive statewide ranking.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick search compares up to 12 nearest eligible waters; Customize search can expand this to 60. Both use your selected scope, using one verified access per water and actual driving time. Narrow by county, miles or favorites to compare other waters. Radius uses straight-line miles. This is not an exhaustive statewide ranking."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速搜索比较最近的 12 个水域，在“自定义搜索”里可以扩大到 60 个。两种都按你选的范围，每个水域取一个核实过的入口，用实际车程计算。想比较别的水域，可以按县、距离或收藏缩小范围；距离是直线英里数。这不是全州排名。"
+          }
+        }
+      },
+      "extractionState": "manual"
     }
   },
   "version": "1.0"

@@ -256,6 +256,8 @@ The English and Chinese brand names may intentionally differ in tone:
 
 Ice fishing can fit the product because it answers the same core question in winter, but safety claims require special restraint.
 
+> **Status (December 28, 2026):** the product owner asked for the ice season to be built for winter 2026–27. It follows the restraints below: the app never estimates thickness, the weather answer and the ice check stay separate, and a measurement can only make the answer more careful. See [`ICE_FISHING.md`](ICE_FISHING.md).
+
 ### Do not provide a precise predicted ice thickness as a safety fact
 
 Fish or Not should not display a weather-derived estimate such as “7.3 inches of ice” as though it were measured or sufficient to establish safe travel. Ice conditions can vary substantially across the same body of water.

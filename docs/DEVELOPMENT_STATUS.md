@@ -1,5 +1,7 @@
 # Development status — October 29, 2026
 
+> Later work: the winter 2026–27 ice season (version 0.3.0) is described in [`ICE_FISHING.md`](ICE_FISHING.md). This page is kept as the record of the first live version.
+
 ## Current increment: connected live trip planning
 
 The primary decision button now uses **a real origin, actual driving estimates, hourly weather, source-backed species and classified gear**. The 50-water / 91-access-point Twin Cities catalog supports the result directly. There is no fictional fallback in normal launches.

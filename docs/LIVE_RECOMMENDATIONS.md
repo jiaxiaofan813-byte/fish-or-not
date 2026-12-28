@@ -1,5 +1,7 @@
 # Live trip planning — Twin Cities pilot
 
+> This page describes **open-water** planning and the inputs both seasons share. Ice trips have their own rules: see [`ICE_FISHING.md`](ICE_FISHING.md).
+
 The normal iPhone app uses live inputs. Demonstration windows are available only through explicit DEBUG UI-test scenarios. Missing routes or weather never fall back to fictional data.
 
 ## Starting point and driving time
@@ -21,7 +23,7 @@ The pilot uses the official [NOAA/National Weather Service API](https://www.weat
 3. Reuse a grid mapping for 24 hours and a forecast for 30 minutes. On a request failure, a cached forecast can be used only if fetched within **3 hours**, issued within **6 hours**, and containing future hours. Future-dated invalid cache records are rejected. Cached results are labeled; issuance and fetch timestamps and the NWS source link appear in the result.
 4. Evaluate available hours in the next five Minnesota calendar days, including today. The arrival time is the current time plus the returned driving time and 15 minutes of preparation. Windows must be contiguous and fit the selected 1–4-hour duration, entirely between that day's calculated sunrise and sunset at the access point, and before the five-day boundary. Missing hours never bridge a gap. The result shows the forecast's available end time; an incomplete forecast does not become a complete five-day claim.
 
-NWS availability and issuance latency can vary. This version does not consume water temperature, water level, wave height, severe-weather alert feeds, live closure reports, ice measurements or predicted fish activity. Those omissions limit the advice. Recheck conditions before traveling.
+NWS availability and issuance latency can vary. This version does not consume water temperature, water level, wave height, severe-weather alert feeds, live closure reports or predicted fish activity. Those omissions limit the advice. Recheck conditions before traveling.
 
 ## Transparent weather-comfort ranking
 

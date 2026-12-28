@@ -235,8 +235,9 @@ final class LivePlanningTests: XCTestCase {
             return .init(start: start, end: start.addingTimeInterval(3600), fahrenheit: 60, windMPH: wind(start), rainPercent: 10, summary: "Sunny")
         }
         let forecast = ForecastSnapshot(hours: hours, updatedAt: now, fetchedAt: now, sourceURL: URL(string: "https://api.weather.gov/test")!)
+        var prefs = Preferences(); prefs.choose(.openWater, at: now)
         return try await LiveRecommendationEngine(weather: FixedForecast(snapshot: forecast), routes: FixedRoutes(now: now))
-            .plan(catalog: WaterCatalog.bundled(), evidence: SpeciesEvidence.bundled(), origin: origin, preferences: Preferences(), gear: [], now: now)
+            .plan(catalog: WaterCatalog.bundled(), evidence: SpeciesEvidence.bundled(), origin: origin, preferences: prefs, gear: [], now: now)
     }
     func testBundledRecordsKeepWorkingAfterTheirReviewDate() async throws {
         for date in ["2027-01-28T10:00:00-06:00", "2029-06-15T08:00:00-05:00"] {

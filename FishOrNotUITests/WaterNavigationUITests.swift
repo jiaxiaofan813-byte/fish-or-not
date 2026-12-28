@@ -4,7 +4,8 @@ final class WaterNavigationUITests: XCTestCase {
     @MainActor private func launch(language: String = "en", locale: String = "en_US") -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["FISH_OR_NOT_TEST_PROFILE"] = "ui-waters.\(UUID().uuidString)"
-        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+        // The access switch is a device-wide setting; start every test from its default.
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale, "-showWatersWithoutAccess", "NO"]
         app.launch()
         let explore = app.buttons["exploreWatersButton"]
         XCTAssertTrue(explore.waitForExistence(timeout: 10))
@@ -16,11 +17,11 @@ final class WaterNavigationUITests: XCTestCase {
 
     @MainActor func testStatewideWatersFilterAndAppleMapsHandoff() {
         let app = launch()
-        XCTAssertEqual(app.staticTexts["waterCount"].label, "7788 waters")
+        XCTAssertEqual(app.staticTexts["waterCount"].label, "1,706 waters")
         app.segmentedControls.buttons["Boat"].tap()
-        XCTAssertEqual(app.staticTexts["waterCount"].label, "1618 waters")
+        XCTAssertEqual(app.staticTexts["waterCount"].label, "1,618 waters")
         app.segmentedControls.buttons["All access"].tap()
-        XCTAssertEqual(app.staticTexts["waterCount"].label, "7788 waters")
+        XCTAssertEqual(app.staticTexts["waterCount"].label, "1,706 waters")
         capture("Statewide waters")
         app.searchFields.firstMatch.tap()
         app.searchFields.firstMatch.typeText("62000200\n")
@@ -45,7 +46,7 @@ final class WaterNavigationUITests: XCTestCase {
 
     @MainActor func testChineseCatalogSearchAndShoreOnlyWater() {
         let app = launch(language: "zh-Hans", locale: "zh_CN")
-        XCTAssertEqual(app.staticTexts["waterCount"].label, "7788 个水域")
+        XCTAssertEqual(app.staticTexts["waterCount"].label, "1,706 个水域")
         let search = app.searchFields.firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 5))
         search.tap()
@@ -63,10 +64,16 @@ final class WaterNavigationUITests: XCTestCase {
         let app = launch()
         app.buttons["waterCountyFilter"].tap()
         app.buttons["Carver County"].tap()
-        XCTAssertEqual(app.staticTexts["waterCount"].label, "89 waters")
+        XCTAssertEqual(app.staticTexts["waterCount"].label, "24 waters")
         app.buttons["waterCountyFilter"].tap()
-        app.buttons["All counties"].tap()
-        XCTAssertEqual(app.staticTexts["waterCount"].label, "7788 waters")
+        // The long menu can open scrolled to the selected county.
+        let all = app.buttons["All counties"]
+        if !all.waitForExistence(timeout: 1) {
+            let top = app.coordinate(withNormalizedOffset: .init(dx: 0.6, dy: 0.45)), bottom = app.coordinate(withNormalizedOffset: .init(dx: 0.6, dy: 0.85))
+            top.press(forDuration: 0, thenDragTo: bottom, withVelocity: .fast, thenHoldForDuration: 0)
+        }
+        all.tap()
+        XCTAssertEqual(app.staticTexts["waterCount"].label, "1,706 waters")
         let search = app.searchFields.firstMatch
         search.tap()
         search.typeText("Fish Hennepin\n")

@@ -18,7 +18,7 @@ struct ResultView: View {
                         HStack(alignment: .top) {
                             VStack(alignment: .leading, spacing: 8) {
                                 Text(plan.dateText(for: plan.best)).font(.title2.bold())
-                                Text(plan.timeText(for: plan.best)).font(.title3).foregroundStyle(Palette.lime)
+                                Text(plan.timeText(for: plan.best)).font(.title3).foregroundStyle(Palette.ice)
                                 Text("Times shown in Minnesota time.").font(.caption2).foregroundStyle(Palette.muted)
                             }
                             Spacer()
@@ -57,10 +57,10 @@ struct ResultView: View {
                             Text("Your gear list is empty. Add what you own from My Gear.")
                                 .font(.subheadline).foregroundStyle(Palette.muted)
                         } else {
-                            Text("FROM YOUR GEAR").font(.caption2.bold()).foregroundStyle(Palette.lime)
+                            Text("FROM YOUR GEAR").font(.caption2.bold()).foregroundStyle(Palette.ice)
                             ForEach(plan.bring, id: \.self) { Text("• \($0)") }
                         }
-                        Text("ALSO CONSIDER").font(.caption2.bold()).foregroundStyle(Palette.lime)
+                        Text("ALSO CONSIDER").font(.caption2.bold()).foregroundStyle(Palette.ice)
                         ForEach(plan.gearToAdd, id: \.self) { Text("• \($0)") }
                         Text("General suggestions only; gear compatibility is not yet evaluated.")
                             .font(.caption).foregroundStyle(Palette.muted)
@@ -85,7 +85,7 @@ struct ResultView: View {
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity, minHeight: 48)
                             .background(Palette.card, in: RoundedRectangle(cornerRadius: 16))
-                            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Palette.lime.opacity(0.35), lineWidth: 1.5))
+                            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Palette.ice.opacity(0.35), lineWidth: 1.5))
                     }
                     .accessibilityIdentifier("shareButton")
 
@@ -115,7 +115,7 @@ struct ResultView: View {
                     ShareLink(item: plan.shareSummaryText, subject: Text(plan.shareSubject)) {
                         Image(systemName: "square.and.arrow.up")
                             .font(.body.weight(.medium))
-                            .foregroundStyle(Palette.lime)
+                            .foregroundStyle(Palette.ice)
                     }
                     .accessibilityLabel("Share Fishing Plan")
                     .accessibilityIdentifier("toolbarShareButton")
@@ -128,7 +128,7 @@ struct ResultView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(LocalizedStringKey(plan.goToday ? "YES." : "NOT TODAY."))
                 .font(.system(.largeTitle, design: .rounded, weight: .black))
-                .foregroundStyle(Palette.lime)
+                .foregroundStyle(Palette.ice)
                 .accessibilityIdentifier("decision")
             Text(plan.goToday ? L10n.text("Your window is today.") : L10n.text("Next window: %@", plan.dateText(for: plan.best)))
                 .font(.title2.weight(.medium))
@@ -145,7 +145,7 @@ struct ResultView: View {
                     span: MKCoordinateSpan(latitudeDelta: 0.025, longitudeDelta: 0.025)
                 ))) {
                     Marker(access.name, coordinate: CLLocationCoordinate2D(latitude: access.latitude, longitude: access.longitude))
-                        .tint(Palette.lime)
+                        .tint(Palette.ice)
                 }
                 .frame(height: 180)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
@@ -171,7 +171,7 @@ struct ResultView: View {
             } else {
                 Label("Navigation unavailable: no verified access point.", systemImage: "mappin.slash")
                     .font(.headline).accessibilityIdentifier("navigationUnavailable")
-                Text(LaunchCoverage.displayName).foregroundStyle(Palette.lime)
+                Text(LaunchCoverage.displayName).foregroundStyle(Palette.ice)
                 Text("This recommendation uses fictional waters. You can explore real public access separately.")
                     .font(.subheadline).foregroundStyle(Palette.muted)
                 Button(LaunchCoverage.exploreTitle) { showWaters = true }

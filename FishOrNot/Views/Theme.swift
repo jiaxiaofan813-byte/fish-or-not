@@ -1,11 +1,14 @@
 import SwiftUI
 
+/// Winter on a Minnesota lake: night navy, ice blue, and the ember light of a shanty window.
 enum Palette {
-    static let ink = Color(red: 0.04, green: 0.10, blue: 0.09)
-    static let card = Color(red: 0.08, green: 0.16, blue: 0.14)
-    static let lime = Color(red: 0.81, green: 0.96, blue: 0.36)
-    static let muted = Color(red: 0.64, green: 0.73, blue: 0.67)
-    static let border = Color.white.opacity(0.08)
+    static let ink = Color(red: 0.027, green: 0.067, blue: 0.125)
+    static let card = Color(red: 0.067, green: 0.129, blue: 0.212)
+    static let ice = Color(red: 0.72, green: 0.90, blue: 0.97)
+    static let ember = Color(red: 1.0, green: 0.62, blue: 0.30)
+    static let danger = Color(red: 1.0, green: 0.36, blue: 0.33)
+    static let muted = Color(red: 0.62, green: 0.73, blue: 0.82)
+    static let border = Color.white.opacity(0.10)
 }
 
 struct DemoNotice: View {
@@ -41,7 +44,7 @@ struct QuietButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Palette.lime)
+            .foregroundStyle(Palette.ice)
             .padding(.horizontal, 16)
             .frame(minHeight: 48)
             .background(Palette.card.opacity(configuration.isPressed ? 0.6 : 1), in: RoundedRectangle(cornerRadius: 16))
@@ -53,18 +56,19 @@ struct QuietButtonStyle: ButtonStyle {
 struct FishTargetRow: View {
     let species: Species
     var recommended = false
+    var name: String? = nil
 
     var body: some View {
         HStack(spacing: 12) {
             SpeciesThumbnail(species: species)
             VStack(alignment: .leading, spacing: 3) {
-                Text(species.displayName).font(.subheadline.weight(.semibold))
+                Text(name ?? species.displayName).font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary).fixedSize(horizontal: false, vertical: true)
                 if species.photo?.representative == true {
                     Text("Representative photo").font(.caption2).foregroundStyle(Palette.muted)
                 }
                 if recommended {
-                    Text("Recommended").font(.caption).foregroundStyle(Palette.lime)
+                    Text("Recommended").font(.caption).foregroundStyle(Palette.ice)
                 }
             }
             Spacer(minLength: 0)

@@ -40,15 +40,17 @@ struct Species: RawRepresentable, Codable, CaseIterable, Identifiable, Hashable,
     var displayName: String {
         switch self {
         case .any: return L10n.text("Any species")
-        case .crappie: return "Crappie (any)"
-        case .bass: return "Bass (largemouth or smallmouth)"
+        case .crappie: return L10n.text("Crappie (any)")
+        case .bass: return L10n.text("Bass (largemouth or smallmouth)")
         case .bluegill: return L10n.text("Bluegill")
-        case .perch: return "Yellow perch"
-        case .walleye: return "Walleye"
-        case .pike: return "Northern pike"
+        case .perch: return L10n.text("Yellow perch")
+        case .walleye: return L10n.text("Walleye")
+        case .pike: return L10n.text("Northern pike")
         default: return rawValue.capitalized
         }
     }
+    /// Plain name for sentences and headings, without the picker's "(any)".
+    var shortName: String { self == .crappie ? L10n.text("Crappie") : displayName }
     func encode(to encoder: Encoder) throws {
         var c = encoder.singleValueContainer(); try c.encode(rawValue)
     }
@@ -78,7 +80,23 @@ struct Preferences: Codable, Equatable {
     var radiusMiles = 25
     var scopeCounty = "Hennepin"
     var favoriteWaterIDs: Set<String> = []
-    enum CodingKeys: String, CodingKey { case targetSize, maxDriveMinutes, durationHours, access, species, compareAllWaters, searchScope, radiusMiles, scopeCounty, favoriteWaterIDs }
+    var hasShelter = false
+    /// The person's own choice of season, remembered with the date it was made.
+    private(set) var seasonChoice: Season?
+    private(set) var seasonChosenAt: Date?
+
+    /// A choice lasts until the calendar moves on to the other half of the year, so nobody opens the app in June to an ice plan.
+    func season(at date: Date = .now) -> Season {
+        let automatic = Season.automatic(at: date)
+        guard let seasonChoice, let seasonChosenAt, Season.automatic(at: seasonChosenAt) == automatic,
+              (0..<150 * 86_400).contains(date.timeIntervalSince(seasonChosenAt)) else { return automatic }
+        return seasonChoice
+    }
+    mutating func choose(_ season: Season, at date: Date = .now) { seasonChoice = season; seasonChosenAt = date }
+    /// Species that ice mode cannot plan for fall back to "any" without changing the saved choice.
+    var iceSpecies: Species { Species.iceTargets.contains(species) ? species : .any }
+
+    enum CodingKeys: String, CodingKey { case hasShelter, seasonChoice, seasonChosenAt, targetSize, maxDriveMinutes, durationHours, access, species, compareAllWaters, searchScope, radiusMiles, scopeCounty, favoriteWaterIDs }
     init() {}
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -92,6 +110,9 @@ struct Preferences: Codable, Equatable {
         scopeCounty = try c.decodeIfPresent(String.self, forKey: .scopeCounty) ?? "Hennepin"
         favoriteWaterIDs = try c.decodeIfPresent(Set<String>.self, forKey: .favoriteWaterIDs) ?? []
         compareAllWaters = try c.decodeIfPresent(Bool.self, forKey: .compareAllWaters) ?? false
+        hasShelter = try c.decodeIfPresent(Bool.self, forKey: .hasShelter) ?? false
+        seasonChoice = try c.decodeIfPresent(Season.self, forKey: .seasonChoice)
+        seasonChosenAt = try c.decodeIfPresent(Date.self, forKey: .seasonChosenAt)
     }
 }
 

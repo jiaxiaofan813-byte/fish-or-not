@@ -12,11 +12,17 @@ An iPhone and iPad app that helps you decide **whether to fish, when to go, wher
 
 [Project overview](https://jiaxiaofan.net/projects/fish-or-not/) · [Xiaofan Jia · More projects](https://jiaxiaofan.net/)
 
-**Public source snapshot:** This repository contains the iOS 17+ source and development history. The checked-in Xcode project declares version **0.2.1 (build 1)**; this does not establish that it matches the current App Store binary. The instructions and feature notes below describe this public source snapshot, not a release certification.
+**Public source snapshot:** This repository contains the iOS 17+ source and development history. The checked-in Xcode project declares version **0.3.0 (build 1)**; this does not establish that it matches the current App Store binary. The instructions and feature notes below describe this public source snapshot, not a release certification.
 
 The snapshot uses live Apple Maps driving estimates, NOAA/NWS hourly forecasts, a transparent local recommendation engine, and statewide Minnesota DNR records. See [Statewide Minnesota directory](#statewide-minnesota-directory) for coverage and comparison limits. Scores describe trip-weather comfort, not catch probability.
 
 > **Development note:** Before changing product scope or core UX, read [`docs/PRODUCT_DECISIONS.md`](docs/PRODUCT_DECISIONS.md). It is the current source of truth for approved product decisions, scope guardrails, localization, sharing, maps, ice-fishing safety, knots, tips, and the planned Fish Camera.
+
+## Ice Season
+
+From December through March, the app plans **ice trips**. It weighs wind chill, gusts, visibility, snow and daylight over the next five days, and leaves out lakes with DNR-listed aeration systems and moving water. Its answer is about the weather: **no agency publishes live ice thickness, so the app never estimates one**. Drill, measure, and drag the ice in **Ice check** to see what DNR guidelines allow. A reading below the walking minimum turns the answer into **STAY OFF**. The pack list follows the fish, your shelter and the thickness you measured. Rules and sources: [`docs/ICE_FISHING.md`](docs/ICE_FISHING.md).
+
+No ice is ever 100% safe.
 
 ## Run the Public Source
 
@@ -24,12 +30,12 @@ Open `FishOrNot.xcodeproj` in Xcode 16 or later, select the **FishOrNot** scheme
 
 1. Choose a starting point using current location or a city/address search.
 2. Set your maximum drive, shore/boat access, duration and target fish in **Preferences**. Optionally classify your gear.
-3. Tap **FISH OR NOT?**. Choose **All waters**, a straight-line mile radius, a county, or **Favorites** on the home screen before tapping. Star waters in the catalog or detail screen. The nearest 12 eligible waters are compared, or up to 60 with **Compare more waters** enabled.
+3. Tap the hole in the ice. Choose **All waters**, a straight-line mile radius, a county, or **Favorites** in **Customize search** before tapping. Star waters in the catalog or detail screen. The nearest 12 eligible waters are compared, or up to 60 with **Compare more waters** enabled.
 4. Review the best window, verified access, current drive estimate, recorded species and gear suggestions. Open Apple Maps or share the plan.
 
 GPS is session-only; a manually selected origin, preferences and gear stay on this iPhone. Weather errors offer retry, with recent cached forecasts labeled explicitly. Empty results explain what could not fit. The result reports the comparison scope and links to its sources. Times use Minnesota's America/Chicago zone; units follow the locale. English and Simplified Chinese are included.
 
-The neutral circular button still reveals a fish eye, full fish and hook, then catches or escapes after the live result is ready. Reduce Motion skips the decorative animation. There are no fictional recommendations in normal launches.
+The hole opens into the water below, a lure drops and a fish comes to look. Once the live result is ready it either takes the lure or turns away and the hole freezes over. Reduce Motion skips the decorative animation. There are no fictional recommendations in normal launches.
 
 **Validation:** Run `swift test` for the core. Set `FISH_OR_NOT_NETWORK_TEST=1` to include the real NWS smoke test. Product → Test in Xcode runs simulator flows, localization, missing-data states, manual origin search and the real MapKit/NWS integration. With multiple Xcode installations, select the full developer directory first. See [`docs/LIVE_RECOMMENDATIONS.md`](docs/LIVE_RECOMMENDATIONS.md) for sources, score rules, freshness, comparison limits, privacy and test fixtures.
 
@@ -41,7 +47,7 @@ The project began with a 50-water / 91-access-point Twin Cities pilot, documente
 
 ## Core Experience
 
-1. **Open the app.** Tap a neutral circular **Fish or Not** button. Only after the tap, a roughly one-second fish reveal and catch-or-escape ending leads into the plan; Reduce Motion skips the animation. Small **My Gear** and **Preferences** entries support the main action.
+1. **Open the app.** Tap the hole in the ice. Only after the tap, a short fish reveal and its catch-or-turn-away ending leads into the plan; Reduce Motion skips the animation. Small **My Gear** and **Preferences** entries support the main action.
 2. **Tap once.** Compare available fishing windows over the next five days with nearby locations, target species, and your preferences.
 3. **Get a direct answer.** See **YES** or **NOT TODAY**, followed by the best available plan. If today looks poor, show the next better opportunity when one is available.
 4. **Understand the plan.** See why the window ranks well, where to fish, what to target, what to bring, and a backup option when available.
@@ -109,7 +115,9 @@ These milestones record the project's development history and remaining validati
 
 ## 简短中文说明
 
-**Fish or Not（钓鱼还是摸鱼）** 是 iPhone 和 iPad 钓鱼出行助手，已在 [App Store](https://apps.apple.com/us/app/fish-or-not/id6828826150) 上架，回答去不去、什么时候去、去哪、钓什么、带什么。本公开仓库的 Xcode 项目标记为 **0.2.1（构建 1）**，尚未核实与当前商店安装包完全一致。以下运行说明与功能记录针对公开源码：真实定位／手动出发点、Apple 地图车程、NOAA/NWS 天气，以及 Minnesota 全州 LakeFinder 数据快照。点按前可选全部水域、英里半径、County 或收藏，默认比较最近的 12 个符合条件的水域，开启扩大比较后最多 60 个。装备支持分类与鱼种匹配，结果支持导航及分享。
+**Fish or Not（钓鱼还是摸鱼）** 是 iPhone 和 iPad 钓鱼出行助手，已在 [App Store](https://apps.apple.com/us/app/fish-or-not/id6828826150) 上架，回答去不去、什么时候去、去哪、钓什么、带什么。本公开仓库的 Xcode 项目标记为 **0.3.0（构建 1）**，尚未核实与当前商店安装包完全一致。以下运行说明与功能记录针对公开源码：真实定位／手动出发点、Apple 地图车程、NOAA/NWS 天气，以及 Minnesota 全州 LakeFinder 数据快照。点按前可选全部水域、英里半径、County 或收藏，默认比较最近的 12 个符合条件的水域，开启扩大比较后最多 60 个。装备支持分类与鱼种匹配，结果支持导航及分享。
+
+**冰钓季：** 12 月到次年 3 月，App 自动按冰钓来判断，看未来五天的体感温度、阵风、能见度、降雪和天光，并排除 DNR 名单上的增氧湖和流动水域。答案只看天气：没有机构公布实时冰厚，App 也不会估算。自己钻孔量过后，在“量冰厚”里拖动冰层，就能对照 DNR 标准看够不够；不到步行最低标准时，答案会变成“别上冰”。装备清单会跟着鱼种、帐篷和你量的厚度变化。没有百分之百安全的冰。规则和来源见 [`docs/ICE_FISHING.md`](docs/ICE_FISHING.md)。
 
 用 Xcode 打开 `FishOrNot.xcodeproj` 即可运行，无需天气 API key。评分是透明规则计算的出行天气舒适度，不代表上鱼概率，也不判断冰面或水域安全。鱼种记录属于历史依据；全州快照的覆盖数量与局限见下方说明，缺少记录的水域不会被猜测推荐。具体规则、来源及局限见 [`docs/LIVE_RECOMMENDATIONS.md`](docs/LIVE_RECOMMENDATIONS.md)。
 

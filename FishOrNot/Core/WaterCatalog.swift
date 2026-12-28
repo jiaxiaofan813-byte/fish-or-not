@@ -26,6 +26,19 @@ struct WaterRecord: Codable, Identifiable, Equatable {
         return terms.allSatisfy { text.localizedStandardContains(String($0)) }
     }
 
+    /// The way onto the ice: a public ramp or landing first, then any other verified access. River, creek and dam sites are left out
+    /// because DNR warns that ice over flowing water is often dangerous.
+    func iceAccess(from origin: GeoPoint, at date: Date) -> AccessPoint? {
+        accessPoints.filter { point in
+            Access.allCases.contains { point.permitsNavigation(for: $0, at: date) }
+                && point.name.range(of: #"\b(river|creek|channel|dame?|chute)\b"#, options: [.regularExpression, .caseInsensitive]) == nil
+        }.min { a, b in
+            let ramps = (a.type == .boatLaunch, b.type == .boatLaunch)
+            if ramps.0 != ramps.1 { return ramps.0 }
+            return origin.distance(to: .init(latitude: a.latitude, longitude: a.longitude)) < origin.distance(to: .init(latitude: b.latitude, longitude: b.longitude))
+        }
+    }
+
     func destination(accessID: String, for mode: Access, at date: Date = .now) -> WaterDestination? {
         guard let point = accessPoints.first(where: { $0.id == accessID }),
               point.permitsNavigation(for: mode, at: date) else { return nil }

@@ -1,29 +1,27 @@
 import Foundation
 
-enum HomeTransitionOutcome {
-    case fish, escape
-}
+enum HomeTransitionOutcome { case fish, escape }
 
+/// The reveal, in order: through the hole, line down, then a bite or a fish that swims off.
 enum HomeTransitionPhase: Equatable {
-    case idle, pressed, fishZoomOut, fishHookDrop
-    case fishApproach, fishStruggle, fishLift, fishHesitate, fishTurn, fishEscape
+    case idle, pressed, dive, lineDown
+    case approach, strike, haul
+    case inspect, turnAway, refreeze
+
+    var underwater: Bool { self != .idle && self != .pressed }
 }
 
 struct HomeTransitionStep: Equatable {
     let phase: HomeTransitionPhase
     let milliseconds: Int
 
-    static func sequence(for outcome: HomeTransitionOutcome) -> [Self] {
-        let reveal: [Self] = [
-            .init(phase: .pressed, milliseconds: 90),
-            .init(phase: .fishZoomOut, milliseconds: 300),
-            .init(phase: .fishHookDrop, milliseconds: 230)
-        ]
+    /// Plays while the answer is being worked out, so it never adds waiting time.
+    static let reveal: [Self] = [.init(phase: .pressed, milliseconds: 80), .init(phase: .dive, milliseconds: 430), .init(phase: .lineDown, milliseconds: 330)]
+
+    static func ending(for outcome: HomeTransitionOutcome) -> [Self] {
         switch outcome {
-        case .fish:
-            return reveal + [.init(phase: .fishApproach, milliseconds: 260), .init(phase: .fishStruggle, milliseconds: 200), .init(phase: .fishLift, milliseconds: 400)]
-        case .escape:
-            return reveal + [.init(phase: .fishHesitate, milliseconds: 180), .init(phase: .fishTurn, milliseconds: 300), .init(phase: .fishEscape, milliseconds: 400)]
+        case .fish: return [.init(phase: .approach, milliseconds: 430), .init(phase: .strike, milliseconds: 320), .init(phase: .haul, milliseconds: 390)]
+        case .escape: return [.init(phase: .inspect, milliseconds: 470), .init(phase: .turnAway, milliseconds: 260), .init(phase: .refreeze, milliseconds: 420)]
         }
     }
 }

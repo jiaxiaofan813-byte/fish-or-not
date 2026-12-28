@@ -31,12 +31,15 @@ struct SearchScopeView: View {
 
             Section {
                 SpeciesChoiceRow(selection: $store.preferences.species)
-                Picker("Typical fish size", selection: $store.preferences.targetSize) {
-                    ForEach(FishSize.allCases) { Text($0.rawValue.capitalized).tag($0) }
+                if store.preferences.season() == .ice { IceSpeciesNote(species: store.preferences.species) }
+                else {
+                    Picker("Typical fish size", selection: $store.preferences.targetSize) {
+                        ForEach(FishSize.allCases) { Text(L10n.text($0.rawValue.capitalized)).tag($0) }
+                    }
                 }
                 NavigationLink("Fish, hooks & bait guide") { FishGuideView() }
             } header: { Label("Fish to target", systemImage: "fish") }
-            footer: { Text("Size groups describe species, not guaranteed catch size.") }
+            footer: { if store.preferences.season() == .openWater { Text("Size groups describe species, not guaranteed catch size.") } }
             .listRowBackground(Palette.card)
 
             Section {
@@ -56,7 +59,7 @@ struct SearchScopeView: View {
 struct FavoriteWaterButton: View {
     let store: AppStore
     let water: WaterRecord
-    var color: Color = Palette.lime
+    var color: Color = Palette.ice
     private var saved: Bool { store.preferences.favoriteWaterIDs.contains(water.id) }
     var body: some View {
         Button {
@@ -75,9 +78,9 @@ struct FishGuideView: View {
         List(Species.allCases.filter { $0 != .any }) { fish in
             Section(fish.displayName) {
                 SpeciesPhotoCard(species: fish)
-                Text("Hooks: " + fish.tackle.hook)
-                Text("Natural bait: " + fish.tackle.bait)
-                Text("Artificial lures: " + fish.tackle.lure)
+                Text(L10n.text("Hooks: %@", L10n.text(fish.tackle.hook)))
+                Text(L10n.text("Natural bait: %@", L10n.text(fish.tackle.bait)))
+                Text(L10n.text("Artificial lures: %@", L10n.text(fish.tackle.lure)))
             }
             .listRowBackground(Palette.card)
         }
@@ -108,6 +111,17 @@ struct CustomizeSearchView: View {
                 }
             }
             .fullScreenCover(isPresented: $showWaters) { WatersView(store: store) }
+        }
+    }
+}
+
+/// Shown when the saved target cannot be planned through the ice.
+struct IceSpeciesNote: View {
+    let species: Species
+    var body: some View {
+        if species != .any && !Species.iceTargets.contains(species) {
+            Text("Ice trips cover bluegill, crappie, yellow perch, walleye and northern pike. Any of them can be picked until you change this.")
+                .font(.caption).foregroundStyle(Palette.muted)
         }
     }
 }
@@ -146,7 +160,7 @@ struct SpeciesSelectionView: View {
                     }
                     Spacer()
                     Image(systemName: selection == species ? "checkmark.circle.fill" : "circle")
-                        .foregroundStyle(selection == species ? Palette.lime : Palette.muted.opacity(0.4))
+                        .foregroundStyle(selection == species ? Palette.ice : Palette.muted.opacity(0.4))
                 }
                 .frame(minHeight: 36)
             }

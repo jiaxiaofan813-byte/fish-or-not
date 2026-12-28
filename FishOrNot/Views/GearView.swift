@@ -49,7 +49,7 @@ struct GearView: View {
                         } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: item.packed ? "checkmark.circle.fill" : "backpack")
-                                    .foregroundStyle(item.packed ? Palette.lime : Palette.muted)
+                                    .foregroundStyle(item.packed ? Palette.ice : Palette.muted)
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(item.name).font(.body.weight(.medium))
                                     Text(item.category.title).font(.caption).foregroundStyle(Palette.muted)

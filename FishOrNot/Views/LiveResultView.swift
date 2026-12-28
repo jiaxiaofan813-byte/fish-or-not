@@ -14,8 +14,9 @@ struct LiveResultView: View {
                 if let best = assessment.best {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(LocalizedStringKey(assessment.goToday ? "YES." : "NOT TODAY."))
-                            .font(.system(.largeTitle, design: .rounded, weight: .black)).foregroundStyle(Palette.lime)
-                            .accessibilityIdentifier("liveDecision")
+                            .font(.system(size: min(geometry.size.width * (assessment.goToday ? 0.30 : 0.17), 150), weight: .black, design: .rounded))
+                            .lineLimit(1).minimumScaleFactor(0.4).foregroundStyle(assessment.goToday ? Palette.ember : Palette.ice)
+                            .accessibilityIdentifier("liveDecision").accessibilityAddTraits(.isHeader)
                         Text(LocalizedStringKey(assessment.goToday ? "A good window today." : "A better window ahead."))
                             .font(.title3).foregroundStyle(Palette.muted)
                     }.padding(.vertical, 8)
@@ -41,7 +42,7 @@ struct LiveResultView: View {
                         }
                     }
                 } else {
-                    Text("NO WINDOW YET.").font(.largeTitle.bold()).foregroundStyle(Palette.lime)
+                    Text("NO WINDOW YET.").font(.system(size: min(geometry.size.width * 0.17, 150), weight: .black, design: .rounded)).lineLimit(1).minimumScaleFactor(0.4).foregroundStyle(Palette.ice)
                         .accessibilityIdentifier("liveNoWindow")
                     Text(assessment.note).font(.title3)
                     Text("This can reflect weather, available forecast hours, recorded species or your driving limit. It does not mean there are no fish.")
@@ -61,8 +62,9 @@ struct LiveResultView: View {
                 }
             }.padding(24).frame(maxWidth: 860).frame(maxWidth: .infinity)
         }
-        .background(Palette.ink)
-        .navigationTitle("Your fishing plan").navigationBarTitleDisplayMode(.inline)
+        .background { AnswerBackdrop(tint: assessment.goToday ? Palette.ember.opacity(0.42) : Palette.ice.opacity(0.10)) }
+        .navigationTitle("").navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar {
             if assessment.best != nil {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -81,12 +83,12 @@ struct LiveResultView: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(best.water.name).font(.title.bold()).fixedSize(horizontal: true, vertical: false)
                 Spacer()
-                Text("\(best.score)").font(.system(.largeTitle, design: .rounded, weight: .bold)).foregroundStyle(Palette.lime)
+                Text("\(best.score)").font(.system(.largeTitle, design: .rounded, weight: .bold)).foregroundStyle(Palette.ice)
                 Text("/ 100").font(.caption).foregroundStyle(Palette.muted)
             }
             VStack(alignment: .leading, spacing: 8) {
                 Text(best.water.name).font(.title.bold())
-                Text("\(best.score) / 100").font(.title.bold()).foregroundStyle(Palette.lime)
+                Text("\(best.score) / 100").font(.title.bold()).foregroundStyle(Palette.ice)
             }
             }
             Text(MinnesotaTime.window(best.start, best.end)).font(.headline)
@@ -134,7 +136,7 @@ struct LiveResultView: View {
             if best.water.destination(accessID: best.accessPoint.id, for: mode) != nil {
                 Map(initialPosition: .region(MKCoordinateRegion(center: .init(latitude: best.accessPoint.latitude, longitude: best.accessPoint.longitude), span: .init(latitudeDelta: 0.015, longitudeDelta: 0.015)))) {
                     Marker(best.accessPoint.name, systemImage: best.accessPoint.type.icon, coordinate: .init(latitude: best.accessPoint.latitude, longitude: best.accessPoint.longitude))
-                        .tint(Palette.lime)
+                        .tint(Palette.ice)
                 }.frame(height: 180).clipShape(RoundedRectangle(cornerRadius: 16))
             }
             Text(best.accessPoint.name).font(.headline)
@@ -192,9 +194,9 @@ struct LiveResultView: View {
                 DisclosureGroup {
                     VStack(alignment: .leading, spacing: 12) {
                         SpeciesPhotoCard(species: species)
-                        Label("Hooks: " + species.tackle.hook, systemImage: "link")
-                        Label("Natural bait: " + species.tackle.bait, systemImage: "leaf")
-                        Label("Lures: " + species.tackle.lure, systemImage: "water.waves")
+                        Label(L10n.text("Hooks: %@", L10n.text(species.tackle.hook)), systemImage: "link")
+                        Label(L10n.text("Natural bait: %@", L10n.text(species.tackle.bait)), systemImage: "leaf")
+                        Label(L10n.text("Lures: %@", L10n.text(species.tackle.lure)), systemImage: "water.waves")
                     }
                     .font(.subheadline).foregroundStyle(Palette.muted)
                     .fixedSize(horizontal: false, vertical: true).padding(.vertical, 12)
@@ -202,7 +204,7 @@ struct LiveResultView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(species.displayName).font(.headline).foregroundStyle(.primary)
                         if species == fish.first && species.approachRank < 99 {
-                            Text("Easiest starting point").font(.caption).foregroundStyle(Palette.lime)
+                            Text("Easiest starting point").font(.caption).foregroundStyle(Palette.ice)
                         }
                     }.padding(.vertical, 6)
                 }
@@ -219,8 +221,8 @@ struct LiveResultView: View {
         SectionCard(title: "Why this window") {
             Text(assessment.note).font(.subheadline)
             if let county = best.forecast.countyName, let reference = best.forecast.referenceWater {
-                Text(county + " County reference weather").font(.headline)
-                Text("Shared across this county, using the forecast near " + reference + ". Conditions can vary across the county, especially wind on large lakes.")
+                Text(L10n.text("%@ County reference weather", county)).font(.headline)
+                Text(L10n.text("Shared across this county, using the forecast near %@. Conditions can vary across the county, especially wind on large lakes.", reference))
                     .font(.caption).foregroundStyle(Palette.muted)
             }
             Label(L10n.temperature(Int(best.fahrenheit.rounded())), systemImage: "thermometer.medium")
@@ -254,7 +256,7 @@ struct LiveResultView: View {
                 .font(.caption).foregroundStyle(Palette.muted)
             if assessment.routeCount < assessment.compared || assessment.forecastCount < assessment.reachable {
                 Text("Some routes or forecasts were unavailable. The ranking covers only successfully evaluated waters.")
-                    .foregroundStyle(Palette.lime).font(.subheadline)
+                    .foregroundStyle(Palette.ice).font(.subheadline)
             }
         }
     }
