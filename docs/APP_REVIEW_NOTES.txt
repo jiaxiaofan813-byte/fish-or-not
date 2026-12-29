@@ -1,25 +1,30 @@
-Fish or Not - iOS/iPadOS 0.2.0 (build 1)
+Fish or Not - iOS/iPadOS 0.3.0 (build 1)
 
-1. Physical-device screen recording
-See attached FishOrNot-AppReview-Submission.zip: full 1m54s MP4 recording and content-license/source evidence. Recorded October 31, 2026 on a physical iPhone (iPhone19,4), iOS 27.2, app 0.2.0 (1). Begins on the Home Screen and launches the app; shows live planning, results, water browsing, gear and preferences/privacy policy.
+WHAT IS NEW
+This update adds ice fishing for Minnesota winters. From December to March the app opens in Ice mode; the Open water switch on the home screen brings back the earlier planner.
 
-2. Purpose and audience
-Fish or Not is a public consumer fishing-trip planner for recreational freshwater anglers visiting Minnesota, USA. It compares driving time, daylight and hourly weather with preferences, fish species and owned gear. Users can browse waters, save favorites, compare upcoming windows, review tackle guidance, open Apple Maps and share a plan. Scores describe relative trip-weather comfort, not catch probability or a safety guarantee. This is open-water planning, not ice-safety advice.
+1. Purpose
+A consumer trip planner for recreational freshwater anglers visiting Minnesota, USA. One tap compares nearby public lakes, drive time, daylight and the hourly forecast, then answers FISH, NOT TODAY or NOT THIS WEEK.
 
-3. Setup and review access
-No account, registration, login, API key, sample file or payment is required. There are no in-app purchases, subscriptions, ads, public posts, messaging or in-app community uploads. Gear entries and favorites are private local data. There is no account-deletion flow because there are no accounts. Sharing uses the system share sheet.
+2. Access
+No account, login, payment, in-app purchase, ads or user-generated public content. Gear, favorites and ice readings stay on the device.
 
-An internet connection is required for location search, driving estimates and forecasts. Reviewers outside Minnesota can use manual search without GPS:
-a. Launch the app. Tap Choose starting point, enter Minneapolis, Minnesota in City or address, tap Search, select the Minneapolis result, then return home.
-b. In Preferences, use a 90-minute drive limit, 1-hour fishing time, Shore access and Any species. In Customize search, select All waters and leave Compare more waters off for the quick search.
-c. Tap FISH OR NOT? and wait for route/forecast comparison. Review the decision, time window, weather, fish, gear, access map and sources. YES, NOT TODAY or NO WINDOW YET depends on current conditions; a suitable window is not guaranteed, particularly in cold weather. Errors offer retry; Cancel stops comparison.
-d. Open Explore waters, search a Minnesota water such as Bde Maka Ska, view species/access/source details and save a favorite. Navigation requires a currently eligible public access record. My Gear supports adding, classifying, packing and deleting items. Preferences saves locally.
+3. How to test (about 2 minutes, internet needed, GPS not needed)
+a. On the home screen tap the starting point, enter Minneapolis, Minnesota, tap Search, pick the Minneapolis result and go back.
+b. Keep Ice selected and tap the round hole (FISH OR NOT?). A short under-ice scene plays while live routes and forecasts load, then the answer appears.
+c. The answer depends on today's real weather, so a no is a normal result. It gives the reason and, if there is one, the next good window.
+d. On the result, read the ice estimate and tap Check the ice. Set a thickness with + and - to compare it with the Minnesota DNR minimums. Open Pack list and tick items.
+e. On the home screen, Lakes browses the public water directory. My Gear and Preferences save locally.
+f. Switch to Open water and tap again for an open water plan. In midwinter this is usually a no.
 
-4. External services and tools
-Apple MapKit/Maps: city/address search, maps, automobile travel estimates and navigation. Core Location: optional When In Use location permission. NOAA/NWS (api.weather.gov): hourly US forecasts; a reference water supplies shared county weather, disclosed in results. Minnesota DNR LakeFinder/public-access sources: bundled water, species and access records and links. iNaturalist: licensed photographs bundled in the app, not fetched while browsing. Wikipedia and photo/license/DNR links open external reference pages. The developer operates no backend; ranking runs locally in Swift. No AI service, authentication provider, payment processor, analytics SDK or tracking service is used. WeatherKit is not used in this build.
+4. Ice safety
+The ice estimate is a rough range worked out from daily air temperatures. The app labels it as an estimate that nobody has measured. It can turn a yes into a no, but a thick estimate never turns a no into a yes. The app tells people to drill and measure, shows DNR minimums, doubles them for white ice, lists safety gear and states that no ice is ever 100% safe. Lakes that DNR lists with aeration systems are left out.
 
-5. Regions
-The feature set is the same across storefronts. Content and trip recommendations cover Minnesota only. Directory browsing works elsewhere; choose a Minnesota manual origin for route/forecast testing. Dates use America/Chicago; English/Simplified Chinese and locale-based units are supported. Network availability may vary.
+5. Services
+Apple MapKit and Maps: search, drive time, navigation. Core Location: optional, When In Use. NOAA/NWS (api.weather.gov): hourly forecasts and recent station temperatures. NOAA Regional Climate Centers (data.rcc-acis.org): past daily air temperatures. Minnesota DNR: bundled lake, species and access records, a public list of ice-in dates, and links. Fish photos are bundled CC0 or CC BY images from iNaturalist with credits in the app. There is no developer server, AI service, analytics or tracking.
 
-6. Regulation and third-party content
-This is a recreation planner, not a regulated professional service or government app. It does not issue fishing licenses, determine legal harvest eligibility or certify access/ice safety. Official DNR regulations are linked. Fish photos use photo-level CC0 or CC BY licenses, with author, original source and license links in the app. See the evidence package: FishPhotoSources.json for photo rights; WATER_SOURCES.md for DNR provenance. No DNR/NOAA endorsement is claimed.
+6. Regions
+Features are the same in every storefront. Trip answers cover Minnesota only. English and Simplified Chinese.
+
+7. Not affiliated
+This is not a government app and claims no DNR or NOAA endorsement. It does not issue licenses or decide what is legal to keep. Official DNR regulations are linked.
