@@ -116,4 +116,5 @@ Ice trips cover bluegill, crappie, yellow perch, walleye and northern pike, and 
 - Core tests: 83, of which three need the network and run on request. The two that load real temperatures and plan a real trip passed on December 28, 2026.
 - UI tests on the iPhone Air simulator: `testThinIceIsANoOnACalmDay`, `testChineseThinIceAndLakePage` and `testAeratedLakeWarnsOnItsPage` passed. The other UI tests last passed before the estimate was added and were not run again.
 - The screens were looked at as pictures drawn by a throwaway Mac build of the same views, at iPhone and iPad sizes, in English and Chinese.
-- Not checked: large text sizes on the new card, the iPad simulator, and any run on a real iPhone or iPad.
+- The owner tried 0.3.0 on a real iPhone Duo on December 28, 2026 and reported no problems after the ice hole button became a true circle.
+- Not checked: large text sizes on the new card, the iPad simulator, and any run on a real iPad.
